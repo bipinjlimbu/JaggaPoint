@@ -16,7 +16,7 @@ from rest_framework_simplejwt.serializers import TokenRefreshSerializer
 from rest_framework_simplejwt.tokens import RefreshToken
 from PIL import Image
 from ..email_service import send_email, welcome_email
-from ..models import User, Notification
+from ..models import User
 from ..serializers import UserSerializer
 import hashlib
 import secrets
@@ -241,12 +241,6 @@ def login_view(request):
         response.delete_cookie('reset_hash', path='/')
         return response
 
-@ensure_csrf_cookie
-@api_view(['GET'])
-@permission_classes([AllowAny])
-def csrf_token_view(request):
-    return Response({'message': 'CSRF cookie set.'}, status=status.HTTP_200_OK)
-
 @api_view(['POST'])
 @permission_classes([AllowAny])
 def refresh_token_view(request):
@@ -285,3 +279,61 @@ def logout_view(request):
     response.delete_cookie('refresh_token', path='/')
     response.delete_cookie('csrftoken', path='/')
     return response
+
+@ensure_csrf_cookie
+@api_view(['GET'])
+@permission_classes([AllowAny])
+def csrf_token_view(request):
+    return Response({'message': 'CSRF cookie set.'}, status=status.HTTP_200_OK)
+
+@api_view(['POST'])
+@permission_classes([AllowAny])
+def verify_otp_view(request):
+    if request.method == 'POST':
+        otp = request.data.get('otp', '')
+        email = request.data.get('email', '')
+        user = User.objects.filter(email=email).first()
+        if not user:
+            return Response({'error': 'User with this email does not exist.'}, status=status.HTTP_404_NOT_FOUND)
+        
+        if not otp:
+            return Response({'error': 'OTP is required.'}, status=status.HTTP_400_BAD_REQUEST)
+        
+        if user.otp_expires_at and timezone.now() > user.otp_expires_at:
+            return Response({'error': 'OTP has expired.'}, status=status.HTTP_400_BAD_REQUEST)
+        
+        if not user.hashed_otp or not check_password(otp, user.hashed_otp):
+            return Response({'error': 'Invalid OTP.'}, status=status.HTTP_400_BAD_REQUEST)
+        
+        raw_token = secrets.token_urlsafe(32)
+        token_hash = hashlib.sha256(raw_token.encode()).hexdigest()
+        
+        user.hashed_otp = None
+        user.otp_expires_at = None
+        user.reset_hash = token_hash
+        user.reset_expires_at = timezone.now() + timedelta(minutes=10)
+        user.save()
+        
+        subject = "OTP Verified - JaggaPoint"
+        message = (
+            f"Hello {user.first_name or user.username},\n\n"
+            "Your OTP has been successfully verified. You can now proceed to reset your password.\n\n"
+            "If you did not request this, please contact our support team immediately.\n\n"
+            "Regards,\n"
+            "The JaggaPoint Team"
+        )
+        send_email(subject, message, email)
+        
+        response = Response({"message": "OTP verified successfully."}, status=status.HTTP_200_OK)
+        
+        response.set_cookie(
+            key='reset_hash', 
+            value=raw_token, 
+            httponly=True, 
+            secure=not settings.DEBUG, 
+            samesite='Lax', 
+            max_age=int(timedelta(minutes=10).total_seconds()), 
+            path='/'
+        )
+        
+        return response
