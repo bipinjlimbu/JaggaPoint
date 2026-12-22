@@ -179,7 +179,28 @@ def login_view(request):
         set_csrf_cookie(request, response)
 
         return response
+    
+    if request.method == 'PATCH':
+        email = request.data.get('email')
+        if not email:
+            return Response({'error': 'Email is required.'}, status=status.HTTP_400_BAD_REQUEST)
+        
+        otp = f"{secrets.randbelow(1000000):06d}"
+        user = User.objects.filter(email=email).first()
+        if not user:
+            return Response({'error': 'User with this email does not exist.'}, status=status.HTTP_404_NOT_FOUND)
 
+        hashed_otp = make_password(otp)
+        user.hashed_otp = hashed_otp
+        user.otp_expires_at = timezone.now() + timedelta(minutes=10)
+        user.save()
+        
+        subject = "Reset Your Password - ShareHope"
+        message = f"Your OTP for password reset is: {otp}. Please use this to reset your password. This OTP will expire in 10 minutes."
+        send_email(subject, message, email)
+        
+        return Response({"message": "OTP sent for password reset."}, status=status.HTTP_200_OK)
+    
 @ensure_csrf_cookie
 @api_view(['GET'])
 @permission_classes([AllowAny])
