@@ -134,6 +134,52 @@ def get_tokens_for_user(user):
     refresh = RefreshToken.for_user(user)
     return {'refresh': str(refresh), 'access': str(refresh.access_token)}
 
+@api_view(['POST','PUT','PATCH'])
+@permission_classes([AllowAny])
+def login_view(request):
+    if request.method == 'POST':
+        errors = {}
+        login_credential = request.data.get('login_credential')
+        password = request.data.get('password')
+
+        if not login_credential:
+            errors['login_credential'] = 'Username or email is required.'
+        if not password:
+            errors['password'] = 'Password is required.'
+
+        if errors:
+            return Response(errors, status=status.HTTP_400_BAD_REQUEST)
+
+        check_user = User.objects.filter(username=login_credential).first()
+        if check_user and not check_user.is_active:
+            return Response({'error': 'This account is inactive. Please contact support.'}, status=status.HTTP_403_FORBIDDEN)
+        
+        check_user = User.objects.filter(email=login_credential).first()
+        if check_user and not check_user.is_active:
+            return Response({'error': 'This account is inactive. Please contact support.'}, status=status.HTTP_403_FORBIDDEN)
+        
+        user = authenticate(request, username=login_credential, password=password)
+
+        if user is None:
+            try:
+                matched_user = User.objects.get(email=login_credential)
+                user = authenticate(request, username=matched_user.username, password=password)
+            except User.DoesNotExist:
+                user = None
+
+        if user is None:
+            return Response({'error': 'Invalid credentials.'}, status=status.HTTP_401_UNAUTHORIZED)
+
+        tokens = get_tokens_for_user(user)
+        user.last_login = timezone.now()
+        user.save()
+        response = Response({'message': 'Login successful.', 'user': UserSerializer(user).data}, status=status.HTTP_200_OK)
+
+        set_auth_cookies(response, access_token=tokens['access'], refresh_token=tokens['refresh'])
+        set_csrf_cookie(request, response)
+
+        return response
+
 @ensure_csrf_cookie
 @api_view(['GET'])
 @permission_classes([AllowAny])
