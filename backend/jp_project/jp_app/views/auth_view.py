@@ -195,12 +195,52 @@ def login_view(request):
         user.otp_expires_at = timezone.now() + timedelta(minutes=10)
         user.save()
         
-        subject = "Reset Your Password - ShareHope"
+        subject = "Reset Your Password - JaggaPoint"
         message = f"Your OTP for password reset is: {otp}. Please use this to reset your password. This OTP will expire in 10 minutes."
         send_email(subject, message, email)
         
         return Response({"message": "OTP sent for password reset."}, status=status.HTTP_200_OK)
     
+    if request.method == 'PUT':
+        errors = {}
+        reset_hash = request.COOKIES.get('reset_hash')
+                
+        if not reset_hash:
+            return Response({'error': 'Reset hash is missing. Please verify your OTP again.'}, status=status.HTTP_400_BAD_REQUEST)
+        
+        new_password = request.data.get('new_password')
+        confirm_password = request.data.get('confirm_password')
+        password_pattern = r'^(?=.*[A-Za-z])(?=.*\d)(?=.*[@$!%*#?&])[A-Za-z\d@$!%*#?&]{8,}$'
+            
+        if not new_password:
+            errors['new_password'] = 'New password is required.'
+        elif not re.match(password_pattern, new_password):
+            errors['new_password'] = 'Password must be at least 8 characters long, contain at least one letter, one number, and one special character.'
+            
+        if not confirm_password:
+            errors['confirm_password'] = 'Confirm password is required.'
+        elif new_password != confirm_password:
+            errors['confirm_password'] = 'Passwords do not match.'
+            
+        if errors:
+            return Response(errors, status=status.HTTP_400_BAD_REQUEST)
+        
+        user = User.objects.filter(reset_hash=hashlib.sha256(reset_hash.encode()).hexdigest()).first()
+        if not user:
+            return Response({'error': 'Invalid reset hash. Please verify your OTP again.'}, status=status.HTTP_400_BAD_REQUEST)
+        
+        if user.reset_expires_at and timezone.now() > user.reset_expires_at:
+            return Response({'error': 'Reset hash has expired. Please verify your OTP again.'}, status=status.HTTP_400_BAD_REQUEST)
+        
+        user.set_password(new_password)
+        user.reset_hash = None
+        user.reset_expires_at = None
+        user.save()
+        
+        response = Response({'message': 'Password reset successful. You can now log in with your new password.'}, status=status.HTTP_200_OK)
+        response.delete_cookie('reset_hash', path='/')
+        return response
+
 @ensure_csrf_cookie
 @api_view(['GET'])
 @permission_classes([AllowAny])
