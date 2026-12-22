@@ -247,3 +247,31 @@ def login_view(request):
 def csrf_token_view(request):
     return Response({'message': 'CSRF cookie set.'}, status=status.HTTP_200_OK)
 
+@api_view(['POST'])
+@permission_classes([AllowAny])
+def refresh_token_view(request):
+    enforce_csrf(request)
+    raw_refresh_token = request.COOKIES.get('refresh_token')
+
+    if not raw_refresh_token:
+        response = Response({'error': 'Refresh token is missing. Please log in again.'}, status=status.HTTP_401_UNAUTHORIZED)
+        response.delete_cookie('access_token', path='/')
+        response.delete_cookie('refresh_token', path='/')
+        return response
+
+    serializer = TokenRefreshSerializer(data={'refresh': raw_refresh_token})
+
+    try:
+        serializer.is_valid(raise_exception=True)
+    except (InvalidToken, TokenError):
+        response = Response({'error': 'Session expired. Please log in again.'}, status=status.HTTP_401_UNAUTHORIZED)
+        response.delete_cookie('access_token', path='/')
+        response.delete_cookie('refresh_token', path='/')
+        return response
+
+    token_data = serializer.validated_data
+    response = Response({'message': 'Session refreshed.'}, status=status.HTTP_200_OK)
+    set_auth_cookies(response, access_token=token_data['access'], refresh_token=token_data.get('refresh'))
+    set_csrf_cookie(request, response)
+
+    return response
