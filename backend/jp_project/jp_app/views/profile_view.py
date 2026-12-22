@@ -28,3 +28,80 @@ def profile_view(request):
         serializer = UserSerializer(user)
         return Response(serializer.data, status=status.HTTP_200_OK)
     
+    if request.method == 'PUT':
+        errors = {}
+        username = request.data.get('username', '')
+        first_name = request.data.get('first_name', '')
+        last_name = request.data.get('last_name', '')
+        email = request.data.get('email', '')
+        phone = request.data.get('phone', '')
+        profile_picture = request.FILES.get('profile_picture', None)
+        
+        username_pattern = r'^[a-zA-Z0-9_]{3,30}$'
+        first_name_pattern = r'^[a-zA-Z]{1,30}$'
+        last_name_pattern = r'^[a-zA-Z]{1,30}$'
+        email_pattern = r'^[\w\.-]+@[\w\.-]+\.\w+$'
+        phone_pattern = r'^\+?\d{10,15}$'
+        profile_picture_pattern = r'^.*\.(jpg|jpeg|png|gif)$'
+        
+        if not username:
+            errors['username'] = 'Username is required.'
+        elif User.objects.exclude(pk=request.user.pk).filter(username=username).exists():
+            errors['username'] = 'Username already exists.'
+        elif not re.match(username_pattern, username):
+            errors['username'] = 'Username must be 3-30 characters long and can only contain letters, numbers, and underscores.'
+            
+        if first_name and not re.match(first_name_pattern, first_name):
+            errors['first_name'] = 'First name can only contain letters and must be 1-30 characters long.'
+            
+        if last_name and not re.match(last_name_pattern, last_name):
+            errors['last_name'] = 'Last name can only contain letters and must be 1-30 characters long.'
+            
+        if not email:
+            errors['email'] = 'Email is required.'
+        elif User.objects.exclude(pk=request.user.pk).filter(email=email).exists():
+            errors['email'] = 'Email already exists.'
+        elif not re.match(email_pattern, email):
+            errors['email'] = 'Invalid email format.'
+            
+        if phone and not re.match(phone_pattern, phone):
+            errors['phone'] = 'Phone number must be 10-15 digits long and can optionally start with a +.'
+            
+        if profile_picture and not re.match(profile_picture_pattern, profile_picture.name):
+            errors['profile_picture'] = 'Profile picture must be a valid image file (jpg, jpeg, png, gif).'
+        elif profile_picture:
+            try:
+                image = Image.open(profile_picture)
+                width, height = image.size
+                aspect_ratio = width / height
+                if not (0.9 <= aspect_ratio <= 1.1):
+                    errors['profile_picture'] = 'Profile picture must have a 1:1 aspect ratio.'
+            except Exception as e:
+                errors['profile_picture'] = 'Invalid image file.'
+            
+        if errors:
+            return Response(errors, status=status.HTTP_400_BAD_REQUEST)
+        
+        user = User.objects.get(pk=request.user.pk)
+        user.username = username
+        user.first_name = first_name
+        user.last_name = last_name
+        if user.email != email:
+            user.email = email
+            user.is_verified = False
+        user.phone = phone
+        if profile_picture:
+            user.profile_picture = profile_picture
+        user.save()
+        
+        subject = "Profile Updated - JaggaPoint"
+        message = (
+            f"Hello {user.first_name or user.username},\n\n"
+            "Your profile has been successfully updated.\n\n"
+            "If you did not make this change, please contact our support team immediately.\n\n"
+            "Regards,\n"
+            "The JaggaPoint Team"
+        )
+        send_email(subject, message, user.email)
+        
+        return Response({"message": "Profile updated successfully", "user": UserSerializer(user).data}, status=status.HTTP_200_OK)
