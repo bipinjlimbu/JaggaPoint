@@ -105,3 +105,21 @@ def profile_view(request):
         send_email(subject, message, user.email)
         
         return Response({"message": "Profile updated successfully", "user": UserSerializer(user).data}, status=status.HTTP_200_OK)
+    
+    if request.method == 'PATCH':
+        otp = f"{secrets.randbelow(1000000):06d}"
+        user = User.objects.get(pk=request.user.pk)
+        
+        if user.is_verified:
+            return Response({"message": "Email is already verified."}, status=status.HTTP_400_BAD_REQUEST)
+        
+        hashed_otp = make_password(otp)
+        user.hashed_otp = hashed_otp
+        user.otp_expires_at = timezone.now() + timedelta(minutes=10)
+        user.save()
+        
+        subject = "Verify Your Email - JaggaPoint"
+        message = f"Your OTP for email verification is: {otp}. Please use this to verify your email address."
+        send_email(subject, message, request.user.email)
+        
+        return Response({"message": "OTP sent for email verification."}, status=status.HTTP_200_OK)
