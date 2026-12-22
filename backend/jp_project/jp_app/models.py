@@ -11,12 +11,6 @@ class User(AbstractUser):
         return self.username
 
 class Property(models.Model):
-    class PropertyType(models.TextChoices):
-        LAND = "LAND", "Land"
-        HOUSE = "HOUSE", "House"
-        APARTMENT = "APARTMENT", "Apartment"
-        COMMERCIAL = "COMMERCIAL", "Commercial Property"
-
     class AreaUnit(models.TextChoices):
         AANA = "AANA", "Aana"
         PAISA = "PAISA", "Paisa"
@@ -41,7 +35,6 @@ class Property(models.Model):
     seller = models.ForeignKey(User, on_delete=models.PROTECT, related_name="properties")
     title = models.CharField(max_length=200)
     description = models.TextField()
-    property_type = models.CharField(max_length=20, choices=PropertyType.choices)
     price = models.DecimalField(max_digits=15, decimal_places=2, validators=[MinValueValidator(0)])
     area = models.DecimalField(max_digits=12, decimal_places=2, validators=[MinValueValidator(0)])
     area_unit = models.CharField(max_length=10, choices=AreaUnit.choices)
