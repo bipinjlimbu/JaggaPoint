@@ -145,3 +145,30 @@ def profile_view(request):
         send_email(subject, message, email)
         
         return Response({"message": "Profile deleted successfully"}, status=status.HTTP_200_OK)
+    
+@api_view(['POST'])
+@permission_classes([IsAuthenticated])
+def verify_email_view(request):
+    if request.method == 'POST':
+        errors = {}
+        otp = request.data.get('otp', '')
+        user = User.objects.get(pk=request.user.pk)
+        
+        if not otp:
+            errors['otp'] = 'OTP is required.'
+        elif not user.hashed_otp or not check_password(otp, user.hashed_otp):
+            errors['otp'] = 'Invalid OTP.'
+        
+        if errors:
+            return Response(errors, status=status.HTTP_400_BAD_REQUEST)
+        
+        user.is_verified = True
+        user.hashed_otp = None
+        user.otp_expires_at = None
+        user.save()
+        
+        subject = "Email Verified - JaggaPoint"
+        message = "Your email has been successfully verified. Thank you for confirming your email address."
+        send_email(subject, message, request.user.email)
+        
+        return Response({"message": "Email verified successfully"}, status=status.HTTP_200_OK)
