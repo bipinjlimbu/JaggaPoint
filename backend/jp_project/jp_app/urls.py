@@ -4,7 +4,6 @@ from .views.profile_view import profile_view, verify_email_view, resend_otp_view
 
 urlpatterns = [
     path('register/', register_view, name='register'),
-    path('register/ngo/', ngo_view, name='register_ngo'),
     path('login/', login_view, name='login'),
     path('login/resend-reset-otp/', resend_reset_otp_view, name='resend_reset_otp'),
     path('login/verify-otp/', verify_otp_view, name='verify_otp'),
