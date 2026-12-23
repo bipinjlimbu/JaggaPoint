@@ -6,7 +6,7 @@ from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from django.contrib.auth.hashers import make_password, check_password
 from PIL import Image
-from ..models import Notification, User
+from ..models import User
 from ..serializers import UserSerializer
 from ..email_service import send_email
 import secrets
@@ -123,3 +123,25 @@ def profile_view(request):
         send_email(subject, message, request.user.email)
         
         return Response({"message": "OTP sent for email verification."}, status=status.HTTP_200_OK)
+    
+    if request.method == 'DELETE':
+        user = User.objects.get(pk=request.user.pk)
+        email = user.email
+        name = user.first_name or user.username
+        
+        if user.role == User.Role.ADMIN:
+            return Response({"error": "Admin users cannot delete their profile."}, status=status.HTTP_403_FORBIDDEN)
+        
+        user.delete()
+        
+        subject = "Profile Deleted - JaggaPoint"
+        message = (
+            f"Hello {name},\n\n"
+            "Your profile has been successfully deleted from JaggaPoint.\n\n"
+            "If you did not request this deletion, please contact our support team immediately.\n\n"
+            "Regards,\n"
+            "The JaggaPoint Team"
+        )
+        send_email(subject, message, email)
+        
+        return Response({"message": "Profile deleted successfully"}, status=status.HTTP_200_OK)
