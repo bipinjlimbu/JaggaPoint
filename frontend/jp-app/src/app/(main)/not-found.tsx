@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { ArrowLeft, Home, MapPin } from "lucide-react";
+import { Home, MapPin } from "lucide-react";
+import GoBackButton from "./GoBackButton";
 
 export default function NotFound() {
     return (
@@ -31,13 +32,7 @@ export default function NotFound() {
                         Back to Home
                     </Link>
 
-                    <button
-                        onClick={() => window.history.back()}
-                        className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#E3E3D9] bg-white px-6 py-3 text-sm font-semibold text-[#34443B] transition-colors hover:bg-[#F1E7D9]"
-                    >
-                        <ArrowLeft size={18} />
-                        Go Back
-                    </button>
+                    <GoBackButton />
                 </div>
 
                 <div className="mt-12 border-t border-[#E3E3D9] pt-6">
