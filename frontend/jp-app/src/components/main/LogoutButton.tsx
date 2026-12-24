@@ -50,7 +50,7 @@ export default function LogoutButton({
                 type="button"
                 onClick={() => setIsConfirmOpen(true)}
                 disabled={loading}
-                className={`inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold text-[#94683D] transition-colors hover:bg-[#F1E7D9] hover:text-[#244638] disabled:cursor-not-allowed disabled:opacity-60 ${className}`}
+                className={`inline-flex items-center justify-center gap-2 rounded-full border border-[#244638] px-6 py-3 text-sm font-semibold text-[#244638] transition hover:bg-[#E8F0E9] disabled:cursor-not-allowed disabled:opacity-60 ${className}`}
             >
                 <LogOut size={17} />
                 {loading ? "Logging out..." : "Log out"}
