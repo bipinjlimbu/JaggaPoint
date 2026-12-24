@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Home, MapPin } from "lucide-react";
-import GoBackButton from "./GoBackButton";
+import GoBackButton from "../../components/common/GoBackButton";
 
 export default function NotFound() {
     return (
