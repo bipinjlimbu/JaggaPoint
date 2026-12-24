@@ -23,9 +23,7 @@ export default function NavbarDataFetchSkeleton({
     return (
         <div className="flex animate-pulse items-center gap-3">
             <div className="h-10 w-10 rounded-full bg-[#E8F0E9]" />
-
             <div className="h-11 w-24 rounded-full border border-[#E3E3D9] bg-[#E8F0E9]/60" />
-
             <div className="h-11 w-24 rounded-full bg-[#E8F0E9]" />
         </div>
     );
