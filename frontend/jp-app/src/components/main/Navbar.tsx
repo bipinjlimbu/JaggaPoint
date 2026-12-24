@@ -11,6 +11,7 @@ import { getProfile } from "@/services/profileService";
 import { getAuthStatus } from "@/lib/authStatus";
 
 import NavbarDataFetchSkeleton from "@/components/skeleton/main/NavbarDataFetchSkeleton";
+import LogoutButton from "@/components/main/LogoutButton";
 
 import NavLogo from "@/images/NavLogo.png";
 
@@ -153,27 +154,31 @@ export default function Navbar() {
                     {isCheckingAuth ? (
                         <NavbarDataFetchSkeleton />
                     ) : user ? (
-                        <Link
-                            href="/profile"
-                            aria-label={`View ${username}'s profile`}
-                            className="flex items-center gap-2.5 rounded-xl border border-transparent px-3 py-2 transition hover:border-[#E3E3D9] hover:bg-white"
-                        >
-                            {user.profile_picture ? (
-                                <img
-                                    src={`${API_URL}${user.profile_picture}`}
-                                    alt=""
-                                    className="h-10 w-10 rounded-full border border-[#E3E3D9] object-cover"
-                                />
-                            ) : (
-                                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#E8F0E9] text-sm font-bold uppercase text-[#244638]">
-                                    {username.charAt(0) || "U"}
-                                </span>
-                            )}
+                        <div className="flex items-center gap-2">
+                            <Link
+                                href="/profile"
+                                aria-label={`View ${username}'s profile`}
+                                className="flex items-center gap-2.5 rounded-xl border border-transparent px-3 py-2 transition hover:border-[#E3E3D9] hover:bg-white"
+                            >
+                                {user.profile_picture ? (
+                                    <img
+                                        src={`${API_URL}${user.profile_picture}`}
+                                        alt=""
+                                        className="h-10 w-10 rounded-full border border-[#E3E3D9] object-cover"
+                                    />
+                                ) : (
+                                    <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#E8F0E9] text-sm font-bold uppercase text-[#244638]">
+                                        {username.charAt(0) || "U"}
+                                    </span>
+                                )}
 
-                            <span className="max-w-32 truncate text-sm font-semibold text-[#193629]">
-                                {username}
-                            </span>
-                        </Link>
+                                <span className="max-w-32 truncate text-sm font-semibold text-[#193629]">
+                                    {username}
+                                </span>
+                            </Link>
+
+                            <LogoutButton className="shrink-0" />
+                        </div>
                     ) : (
                         <>
                             <Link
@@ -225,33 +230,37 @@ export default function Navbar() {
                         {isCheckingAuth ? (
                             <NavbarDataFetchSkeleton mobile />
                         ) : user ? (
-                            <Link
-                                href="/profile"
-                                onClick={closeMenu}
-                                className="mt-3 flex min-w-0 items-center gap-3 rounded-xl border border-[#E3E3D9] bg-white px-3 py-3 transition hover:bg-[#E8F0E9]"
-                            >
-                                {user.profile_picture ? (
-                                    <img
-                                        src={`${API_URL}${user.profile_picture}`}
-                                        alt=""
-                                        className="h-10 w-10 shrink-0 rounded-full border border-[#E3E3D9] object-cover"
-                                    />
-                                ) : (
-                                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#E8F0E9] text-sm font-bold uppercase text-[#244638]">
-                                        {username.charAt(0) || "U"}
-                                    </span>
-                                )}
+                            <div className="mt-3 flex items-center gap-2 rounded-xl border border-[#E3E3D9] bg-white px-3 py-3">
+                                <Link
+                                    href="/profile"
+                                    onClick={closeMenu}
+                                    className="flex min-w-0 flex-1 items-center gap-3"
+                                >
+                                    {user.profile_picture ? (
+                                        <img
+                                            src={`${API_URL}${user.profile_picture}`}
+                                            alt=""
+                                            className="h-10 w-10 shrink-0 rounded-full border border-[#E3E3D9] object-cover"
+                                        />
+                                    ) : (
+                                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#E8F0E9] text-sm font-bold uppercase text-[#244638]">
+                                            {username.charAt(0) || "U"}
+                                        </span>
+                                    )}
 
-                                <span className="min-w-0">
-                                    <span className="block text-xs text-[#78847C]">
-                                        Signed in as
-                                    </span>
+                                    <span className="min-w-0">
+                                        <span className="block text-xs text-[#78847C]">
+                                            Signed in as
+                                        </span>
 
-                                    <span className="block truncate text-sm font-semibold text-[#244638]">
-                                        {username}
+                                        <span className="block truncate text-sm font-semibold text-[#244638]">
+                                            {username}
+                                        </span>
                                     </span>
-                                </span>
-                            </Link>
+                                </Link>
+
+                                <LogoutButton className="shrink-0" />
+                            </div>
                         ) : (
                             <div className="mt-3 grid grid-cols-2 gap-3">
                                 <Link
