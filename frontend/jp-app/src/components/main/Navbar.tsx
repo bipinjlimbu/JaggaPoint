@@ -120,7 +120,7 @@ export default function Navbar() {
 
     return (
         <header className="sticky top-0 z-50 border-b border-[#E3E3D9] bg-[#F5F3EC]/95 backdrop-blur-xl">
-            <div className="mx-auto flex min-h-[76px] max-w-7xl items-center justify-between gap-5 px-5 sm:px-8 lg:px-12">
+            <div className="mx-auto flex min-h-[86px] max-w-[1600px] items-center justify-between gap-5 px-5 sm:px-8 lg:px-12">
                 <Link
                     href="/"
                     aria-label="JaggaPoint home"
@@ -130,16 +130,19 @@ export default function Navbar() {
                         src={NavLogo}
                         alt="JaggaPoint"
                         priority
-                        className="h-auto w-[170px] object-contain sm:w-[190px]"
+                        className="h-auto w-[190px] object-contain sm:w-[225px] lg:w-[260px]"
                     />
                 </Link>
 
-                <nav className="hidden items-center gap-7 lg:flex">
-                    {links.map((link) => (
+                <nav className="hidden items-center gap-6 xl:flex">
+                    {links.filter((link) => link.label !== "Home").map((link) => (
                         <Link
                             key={link.href}
                             href={link.href}
-                            className="text-sm font-medium text-[#34443B] transition hover:text-[#568568]"
+                            className={`relative py-2 text-[15px] font-medium transition-colors hover:text-[#568568] ${link.label === "Explore Land"
+                                ? "font-semibold text-[#193629] after:absolute after:right-0 after:bottom-0 after:left-0 after:h-[3px] after:rounded-full after:bg-[#244638]"
+                                : "text-[#34443B]"
+                                }`}
                         >
                             {link.label}
                         </Link>
@@ -153,7 +156,7 @@ export default function Navbar() {
                         <Link
                             href="/profile"
                             aria-label={`View ${username}'s profile`}
-                            className="flex items-center gap-2.5 rounded-xl px-3 py-2 transition hover:bg-[#E8F0E9]"
+                            className="flex items-center gap-2.5 rounded-xl border border-transparent px-3 py-2 transition hover:border-[#E3E3D9] hover:bg-white"
                         >
                             {user.profile_picture ? (
                                 <img
@@ -167,7 +170,7 @@ export default function Navbar() {
                                 </span>
                             )}
 
-                            <span className="max-w-32 truncate text-sm font-semibold text-[#244638]">
+                            <span className="max-w-32 truncate text-sm font-semibold text-[#193629]">
                                 {username}
                             </span>
                         </Link>
@@ -175,16 +178,16 @@ export default function Navbar() {
                         <>
                             <Link
                                 href="/login"
-                                className="rounded-xl px-4 py-2.5 text-sm font-semibold text-[#244638] transition hover:bg-[#E8F0E9]"
+                                className="rounded-full border border-[#244638] px-6 py-3 text-sm font-semibold text-[#244638] transition hover:bg-[#E8F0E9]"
                             >
-                                Log in
+                                Sign In
                             </Link>
 
                             <Link
                                 href="/register"
-                                className="rounded-xl bg-[#244638] px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#193629]"
+                                className="rounded-full bg-[#244638] px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#193629]"
                             >
-                                Get started
+                                Sign Up
                             </Link>
                         </>
                     )}
@@ -199,18 +202,14 @@ export default function Navbar() {
                             : "Open navigation menu"
                     }
                     aria-expanded={menuOpen}
-                    className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#E3E3D9] text-[#244638] transition hover:bg-[#E8F0E9] md:hidden"
+                    className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#E3E3D9] text-[#244638] transition hover:bg-[#E8F0E9] md:hidden"
                 >
-                    {menuOpen ? (
-                        <X size={21} />
-                    ) : (
-                        <Menu size={21} />
-                    )}
+                    {menuOpen ? <X size={22} /> : <Menu size={22} />}
                 </button>
             </div>
 
             {menuOpen && (
-                <div className="border-t border-[#E3E3D9] bg-[#F5F3EC] px-5 py-5 md:hidden">
+                <div className="border-t border-[#E3E3D9] bg-[#F5F3EC] px-5 py-5 shadow-lg md:hidden">
                     <nav className="mx-auto flex max-w-7xl flex-col gap-1">
                         {links.map((link) => (
                             <Link
@@ -229,7 +228,7 @@ export default function Navbar() {
                             <Link
                                 href="/profile"
                                 onClick={closeMenu}
-                                className="mt-3 flex min-w-0 items-center gap-3 rounded-xl px-3 py-2 transition hover:bg-[#E8F0E9]"
+                                className="mt-3 flex min-w-0 items-center gap-3 rounded-xl border border-[#E3E3D9] bg-white px-3 py-3 transition hover:bg-[#E8F0E9]"
                             >
                                 {user.profile_picture ? (
                                     <img
@@ -258,17 +257,17 @@ export default function Navbar() {
                                 <Link
                                     href="/login"
                                     onClick={closeMenu}
-                                    className="rounded-xl border border-[#244638] px-4 py-3 text-center text-sm font-semibold text-[#244638] transition hover:bg-[#E8F0E9]"
+                                    className="rounded-full border border-[#244638] px-4 py-3 text-center text-sm font-semibold text-[#244638] transition hover:bg-[#E8F0E9]"
                                 >
-                                    Log in
+                                    Sign In
                                 </Link>
 
                                 <Link
                                     href="/register"
                                     onClick={closeMenu}
-                                    className="rounded-xl bg-[#244638] px-4 py-3 text-center text-sm font-semibold text-white transition hover:bg-[#193629]"
+                                    className="rounded-full bg-[#244638] px-4 py-3 text-center text-sm font-semibold text-white transition hover:bg-[#193629]"
                                 >
-                                    Get started
+                                    Sign Up
                                 </Link>
                             </div>
                         )}
