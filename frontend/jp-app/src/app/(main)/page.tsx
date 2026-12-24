@@ -1,502 +1,384 @@
-import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
   ArrowUpRight,
+  Bell,
+  Check,
   CheckCircle2,
+  ChevronDown,
+  Handshake,
+  Heart,
   MapPin,
   Search,
   ShieldCheck,
-  SlidersHorizontal,
-  Trees,
+  Zap,
 } from "lucide-react";
 
-const featuredProperties = [
+const landListings = [
   {
     id: 1,
-    title: "Residential Land in Budhanilkantha",
-    location: "Budhanilkantha, Kathmandu",
-    price: "रु. 45,00,000",
-    area: "4 Aana",
-    image: "https://images.unsplash.com/photo-1500382017468-9049fed747ef",
-    tag: "Featured",
+    title: "Residential Land – Itahari",
+    location: "Itahari, Sunsari, Koshi",
+    price: "85,00,000",
+    area: "10 Aana",
+    feature: "Road Access",
+    status: "Available",
+    image: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=85",
   },
   {
     id: 2,
-    title: "Peaceful Land with Road Access",
-    location: "Godawari, Lalitpur",
-    price: "रु. 32,00,000",
-    area: "3 Aana",
-    image: "https://images.unsplash.com/photo-1500076656116-558758c991c1",
-    tag: "New listing",
+    title: "Prime Land – Dharan",
+    location: "Dharan, Sunsari",
+    price: "1,20,00,000",
+    area: "12 Aana",
+    feature: "Road Access",
+    status: "For Sale",
+    image: "https://images.unsplash.com/photo-1500076656116-558758c991c1?auto=format&fit=crop&w=900&q=85",
   },
   {
     id: 3,
-    title: "Spacious Land for Your Dream Home",
-    location: "Dhulikhel, Kavrepalanchok",
-    price: "रु. 28,00,000",
-    area: "5 Aana",
-    image: "https://images.unsplash.com/photo-1511497584788-876760111969",
-    tag: "Popular",
+    title: "Agricultural Land – Chitwan",
+    location: "Bharatpur, Chitwan",
+    price: "65,00,000",
+    area: "8 Ropani",
+    feature: "Irrigation",
+    status: "Available",
+    image: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=85",
+  },
+  {
+    id: 4,
+    title: "Land Plot – Pokhara",
+    location: "Pokhara, Kaski",
+    price: "2,50,00,000",
+    area: "15 Aana",
+    feature: "Road Access",
+    status: "For Sale",
+    image: "https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=900&q=85",
   },
 ];
 
 const popularLocations = [
-  {
-    name: "Kathmandu",
-    listings: "Explore land",
-    image: "https://images.unsplash.com/photo-1544735716-392fe2489ffa",
-  },
-  {
-    name: "Lalitpur",
-    listings: "Explore land",
-    image: "https://images.unsplash.com/photo-1518005020951-eccb494ad742",
-  },
-  {
-    name: "Bhaktapur",
-    listings: "Explore land",
-    image: "https://images.unsplash.com/photo-1605640840605-14ac1855827b",
-  },
-  {
-    name: "Pokhara",
-    listings: "Explore land",
-    image: "https://images.unsplash.com/photo-1501785888041-af3ef285b470",
-  },
-];
-
-const benefits = [
-  {
-    icon: ShieldCheck,
-    title: "Trusted Listings",
-    description:
-      "Explore reviewed land listings with greater confidence and transparency.",
-  },
-  {
-    icon: MapPin,
-    title: "Location Focused",
-    description:
-      "Discover land across Nepal with clear location information.",
-  },
-  {
-    icon: CheckCircle2,
-    title: "Simple Process",
-    description:
-      "Find land, connect with sellers, and take your next step with ease.",
-  },
+  "Kathmandu",
+  "Lalitpur",
+  "Bhaktapur",
+  "Pokhara",
 ];
 
 export default function Home() {
   return (
-    <main className="overflow-hidden bg-[#F5F3EC]">
+    <main className="min-h-screen bg-[#F5F3EC] text-[#244638]">
       {/* Hero Section */}
-      <section className="relative">
-        <div className="absolute inset-0">
-          <Image
-            src="https://images.unsplash.com/photo-1500382017468-9049fed747ef"
-            alt="Beautiful green landscape"
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#193629]/95 via-[#193629]/75 to-[#193629]/25" />
-        </div>
+      <section className="relative isolate min-h-[480px] overflow-hidden">
+        <div
+          className="absolute inset-0 -z-20 bg-cover bg-center"
+          style={{
+            backgroundImage:
+              "url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=2000&q=90')",
+          }}
+        />
 
-        <div className="relative mx-auto flex min-h-[620px] max-w-7xl items-center px-5 py-20 sm:px-8 lg:min-h-[680px] lg:px-12">
-          <div className="max-w-3xl">
-            <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-sm font-medium text-[#F1E7D9] backdrop-blur-sm">
-              <Trees size={16} />
-              Discover land across Nepal
-            </div>
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#F5F3EC] via-[#F5F3EC]/90 to-[#F5F3EC]/10" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#244638]/10 to-transparent" />
 
-            <h1 className="text-4xl font-bold leading-[1.15] tracking-tight text-white sm:text-5xl lg:text-7xl">
-              Find the right land.
-              <span className="mt-2 block text-[#CBA477]">
-                Build your future.
+        <div className="mx-auto flex min-h-[480px] max-w-[1440px] items-center px-5 py-16 sm:px-8 lg:px-12">
+          <div className="w-full max-w-[720px]">
+            <h1 className="max-w-[650px] text-4xl leading-[1.12] font-bold tracking-tight text-[#193629] sm:text-5xl lg:text-[62px]">
+              Find the right{" "}
+              <span className="font-serif italic text-[#B88755]">
+                land
               </span>
+              <br />
+              for your future.
             </h1>
 
-            <p className="mt-6 max-w-xl text-base leading-8 text-white/80 sm:text-lg">
-              Explore land opportunities across Nepal.
-              Find the right location, compare listings,
-              and connect with sellers through JaggaPoint.
+            <p className="mt-5 text-lg font-medium text-[#34443B] sm:text-xl">
+              Discover verified land listings across Nepal.
             </p>
 
-            {/* Search Panel */}
-            <div className="mt-10 max-w-3xl rounded-2xl border border-white/20 bg-white p-3 shadow-2xl sm:p-4">
-              <div className="grid gap-3 sm:grid-cols-[1fr_1fr_auto]">
-                <div className="flex items-center gap-3 rounded-xl bg-[#F5F3EC] px-4 py-3">
-                  <MapPin
-                    size={19}
-                    className="shrink-0 text-[#B88755]"
-                  />
-                  <div className="min-w-0 flex-1">
-                    <label
-                      htmlFor="location"
-                      className="mb-1 block text-xs font-semibold text-[#78847C]"
-                    >
-                      Location
-                    </label>
-                    <select
-                      id="location"
-                      defaultValue=""
-                      className="w-full bg-transparent text-sm font-semibold text-[#244638] outline-none"
-                    >
-                      <option value="" disabled>
-                        Select location
-                      </option>
-                      <option value="kathmandu">
-                        Kathmandu
-                      </option>
-                      <option value="lalitpur">
-                        Lalitpur
-                      </option>
-                      <option value="bhaktapur">
-                        Bhaktapur
-                      </option>
-                      <option value="pokhara">
-                        Pokhara
-                      </option>
-                      <option value="other">
-                        Other locations
-                      </option>
-                    </select>
-                  </div>
-                </div>
+            {/* Search Bar */}
+            <div className="mt-7 flex flex-col gap-2 rounded-2xl border border-[#E3E3D9] bg-white p-2 shadow-lg shadow-[#193629]/10 sm:flex-row sm:items-center sm:rounded-full">
+              <div className="flex min-w-0 flex-1 items-center gap-3 px-3 py-2">
+                <MapPin className="h-5 w-5 shrink-0 text-[#244638]" />
+                <input
+                  type="text"
+                  placeholder="Search location, district or municipality"
+                  className="w-full min-w-0 bg-transparent text-sm text-[#34443B] outline-none placeholder:text-[#78847C]"
+                />
+              </div>
 
-                <div className="flex items-center gap-3 rounded-xl bg-[#F5F3EC] px-4 py-3">
-                  <SlidersHorizontal
-                    size={19}
-                    className="shrink-0 text-[#B88755]"
-                  />
-                  <div className="min-w-0 flex-1">
-                    <label
-                      htmlFor="area"
-                      className="mb-1 block text-xs font-semibold text-[#78847C]"
-                    >
-                      Land area
-                    </label>
-                    <select
-                      id="area"
-                      defaultValue=""
-                      className="w-full bg-transparent text-sm font-semibold text-[#244638] outline-none"
-                    >
-                      <option value="" disabled>
-                        Any area
-                      </option>
-                      <option value="2-4">
-                        2–4 Aana
-                      </option>
-                      <option value="4-8">
-                        4–8 Aana
-                      </option>
-                      <option value="8-16">
-                        8–16 Aana
-                      </option>
-                      <option value="16+">
-                        Above 16 Aana
-                      </option>
-                    </select>
-                  </div>
+              <div className="hidden h-8 w-px bg-[#E3E3D9] sm:block" />
+
+              <div className="flex items-center justify-between gap-3 border-t border-[#E3E3D9] px-3 py-3 sm:w-[150px] sm:border-t-0">
+                <select
+                  defaultValue="all"
+                  className="w-full cursor-pointer appearance-none bg-transparent text-sm font-medium text-[#34443B] outline-none"
+                >
+                  <option value="all">Any Type</option>
+                  <option value="residential">Residential</option>
+                  <option value="agricultural">Agricultural</option>
+                  <option value="commercial">Commercial</option>
+                </select>
+                <ChevronDown className="h-4 w-4 shrink-0 text-[#34443B]" />
+              </div>
+
+              <Link
+                href="/properties"
+                className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-[#B88755] px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#94683D] sm:rounded-full"
+              >
+                <Search className="h-5 w-5" />
+                Search Land
+              </Link>
+            </div>
+
+            {/* Trust Indicators */}
+            <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm font-medium text-[#193629]">
+              <div className="flex items-center gap-2">
+                <ShieldCheck className="h-6 w-6 fill-[#244638] text-white" />
+                Verified Listings
+              </div>
+
+              <span className="hidden h-6 w-px bg-[#78847C]/60 sm:block" />
+
+              <div className="flex items-center gap-2">
+                <Handshake className="h-6 w-6 text-[#244638]" />
+                Trusted Sellers
+              </div>
+
+              <span className="hidden h-6 w-px bg-[#78847C]/60 sm:block" />
+
+              <div className="flex items-center gap-2">
+                <Zap className="h-6 w-6 fill-[#244638] text-[#244638]" />
+                Easy Process
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Hero Message */}
+        <div className="absolute top-8 right-8 hidden rotate-[-5deg] text-right lg:block">
+          <p className="font-serif text-3xl leading-tight font-medium italic text-[#193629]">
+            Invest Today,
+            <br />
+            Grow Tomorrow
+          </p>
+          <div className="ml-auto mt-2 h-1 w-28 rotate-[-5deg] rounded-full bg-[#B88755]" />
+        </div>
+      </section>
+
+      {/* Featured Listings */}
+      <section className="mx-auto max-w-[1440px] px-5 py-10 sm:px-8 lg:px-12">
+        <div className="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+          <div className="flex items-center gap-4">
+            <div className="h-12 w-1.5 rounded-full bg-[#B88755]" />
+
+            <div>
+              <h2 className="text-2xl font-bold tracking-tight text-[#193629] sm:text-3xl">
+                Featured Land Listings
+              </h2>
+              <p className="mt-0.5 text-sm text-[#34443B] sm:text-base">
+                Handpicked lands just for you
+              </p>
+            </div>
+          </div>
+
+          <Link
+            href="/properties"
+            className="inline-flex w-fit items-center gap-2 rounded-full border border-[#B88755] px-5 py-3 text-sm font-semibold text-[#94683D] transition-colors hover:bg-[#F1E7D9]"
+          >
+            View All Listings
+            <ArrowRight className="h-4 w-4" />
+          </Link>
+        </div>
+
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
+          {landListings.map((land) => (
+            <article
+              key={land.id}
+              className="group overflow-hidden rounded-xl border border-[#E3E3D9] bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
+            >
+              {/* Property Image */}
+              <div className="relative h-[190px] overflow-hidden">
+                <div
+                  className="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-105"
+                  style={{
+                    backgroundImage: `url('${land.image}')`,
+                  }}
+                />
+
+                <span
+                  className={`absolute top-3 left-3 rounded-full px-3 py-1 text-xs font-semibold text-white ${land.status === "Available"
+                      ? "bg-[#39815A]"
+                      : "bg-[#B88755]"
+                    }`}
+                >
+                  {land.status}
+                </span>
+
+                <button
+                  type="button"
+                  aria-label="Add to favorites"
+                  className="absolute top-3 right-3 flex h-9 w-9 items-center justify-center rounded-full bg-white/95 text-[#34443B] shadow-sm transition-colors hover:text-red-500"
+                >
+                  <Heart className="h-5 w-5" />
+                </button>
+              </div>
+
+              {/* Property Details */}
+              <div className="p-4">
+                <h3 className="truncate text-base font-bold text-[#193629]">
+                  {land.title}
+                </h3>
+
+                <p className="mt-1.5 flex items-center gap-1.5 text-sm text-[#78847C]">
+                  <MapPin className="h-4 w-4 shrink-0 text-[#B88755]" />
+                  <span className="truncate">
+                    {land.location}
+                  </span>
+                </p>
+
+                <p className="mt-3 text-xl font-bold tracking-tight text-[#193629]">
+                  रू. {land.price}
+                </p>
+
+                <div className="mt-3 flex items-center justify-between gap-2 border-t border-[#E3E3D9] pt-3 text-xs font-medium text-[#34443B]">
+                  <span className="flex items-center gap-1.5">
+                    <Check className="h-4 w-4 text-[#568568]" />
+                    {land.area}
+                  </span>
+
+                  <span className="flex items-center gap-1.5">
+                    <MapPin className="h-4 w-4 text-[#568568]" />
+                    {land.feature}
+                  </span>
+
+                  <span className="flex items-center gap-1">
+                    <ShieldCheck className="h-4 w-4 fill-[#244638] text-white" />
+                    Verified
+                  </span>
                 </div>
 
                 <Link
-                  href="/properties"
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#244638] px-7 py-4 text-sm font-semibold text-white transition hover:bg-[#193629]"
+                  href={`/properties/${land.id}`}
+                  className="mt-4 flex items-center justify-between border-t border-[#E3E3D9] pt-3 text-sm font-semibold text-[#244638] transition-colors hover:text-[#B88755]"
                 >
-                  <Search size={18} />
-                  Search land
+                  View Details
+                  <ArrowUpRight className="h-4 w-4" />
                 </Link>
               </div>
-            </div>
-
-            <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-white/75">
-              <span className="flex items-center gap-2">
-                <CheckCircle2
-                  size={16}
-                  className="text-[#CBA477]"
-                />
-                Land-focused marketplace
-              </span>
-              <span className="flex items-center gap-2">
-                <CheckCircle2
-                  size={16}
-                  className="text-[#CBA477]"
-                />
-                Across Nepal
-              </span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Introduction */}
-      <section className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:px-12">
-        <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
-          <div>
-            <p className="mb-4 text-xs font-bold uppercase tracking-[0.2em] text-[#B88755]">
-              Welcome to JaggaPoint
-            </p>
-
-            <h2 className="max-w-xl text-3xl font-bold leading-tight text-[#244638] sm:text-4xl">
-              A better way to discover your next piece of land.
-            </h2>
-
-            <p className="mt-6 max-w-xl text-base leading-8 text-[#78847C]">
-              Finding the right land is an important decision.
-              JaggaPoint brings land listings and interested
-              buyers together in one convenient marketplace,
-              helping you explore opportunities with clarity.
-            </p>
-
-            <Link
-              href="/about"
-              className="mt-8 inline-flex items-center gap-2 text-sm font-bold text-[#244638] transition hover:text-[#B88755]"
-            >
-              Learn more about us
-              <ArrowRight size={17} />
-            </Link>
-          </div>
-
-          <div className="relative">
-            <div className="relative h-[350px] overflow-hidden rounded-3xl sm:h-[420px]">
-              <Image
-                src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b"
-                alt="Natural landscape surrounded by mountains"
-                fill
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                className="object-cover"
-              />
-            </div>
-
-            <div className="absolute -bottom-5 -left-3 rounded-2xl border border-[#E3E3D9] bg-white p-5 shadow-xl sm:-left-6 sm:p-6">
-              <p className="text-sm font-semibold text-[#78847C]">
-                Your next opportunity
-              </p>
-              <p className="mt-1 text-xl font-bold text-[#244638]">
-                Starts with a search.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Featured Properties */}
-      <section className="bg-white py-20">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
-          <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
-            <div>
-              <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-[#B88755]">
-                Explore opportunities
-              </p>
-              <h2 className="text-3xl font-bold text-[#244638] sm:text-4xl">
-                Featured land listings
-              </h2>
-              <p className="mt-3 text-sm leading-7 text-[#78847C]">
-                Discover land opportunities worth exploring.
-              </p>
-            </div>
-
-            <Link
-              href="/properties"
-              className="inline-flex items-center gap-2 text-sm font-bold text-[#244638] transition hover:text-[#B88755]"
-            >
-              View all listings
-              <ArrowUpRight size={18} />
-            </Link>
-          </div>
-
-          <div className="mt-10 grid gap-7 md:grid-cols-2 lg:grid-cols-3">
-            {featuredProperties.map((property) => (
-              <article
-                key={property.id}
-                className="group overflow-hidden rounded-2xl border border-[#E3E3D9] bg-white transition duration-300 hover:-translate-y-1 hover:shadow-xl"
-              >
-                <Link href={`/properties/${property.id}`}>
-                  <div className="relative h-60 overflow-hidden">
-                    <Image
-                      src={property.image}
-                      alt={property.title}
-                      fill
-                      sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                      className="object-cover transition duration-500 group-hover:scale-105"
-                    />
-
-                    <span className="absolute left-4 top-4 rounded-full bg-[#F1E7D9] px-3 py-1.5 text-xs font-bold text-[#94683D]">
-                      {property.tag}
-                    </span>
-                  </div>
-
-                  <div className="p-5">
-                    <div className="flex items-center gap-1.5 text-xs text-[#78847C]">
-                      <MapPin
-                        size={14}
-                        className="text-[#B88755]"
-                      />
-                      {property.location}
-                    </div>
-
-                    <h3 className="mt-3 line-clamp-2 min-h-12 text-lg font-bold text-[#244638] transition group-hover:text-[#568568]">
-                      {property.title}
-                    </h3>
-
-                    <div className="mt-5 flex items-center justify-between border-t border-[#E3E3D9] pt-4">
-                      <div>
-                        <p className="text-xs text-[#78847C]">
-                          Asking price
-                        </p>
-                        <p className="mt-1 text-lg font-bold text-[#244638]">
-                          {property.price}
-                        </p>
-                      </div>
-
-                      <div className="rounded-lg bg-[#E8F0E9] px-3 py-2 text-sm font-semibold text-[#355D49]">
-                        {property.area}
-                      </div>
-                    </div>
-
-                    <div className="mt-5 flex items-center justify-between text-sm font-semibold text-[#244638]">
-                      View details
-                      <ArrowUpRight
-                        size={18}
-                        className="transition group-hover:-translate-y-1 group-hover:translate-x-1"
-                      />
-                    </div>
-                  </div>
-                </Link>
-              </article>
-            ))}
-          </div>
+            </article>
+          ))}
         </div>
       </section>
 
       {/* Popular Locations */}
-      <section className="py-20">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
-          <div className="text-center">
-            <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-[#B88755]">
-              Find your location
-            </p>
-            <h2 className="text-3xl font-bold text-[#244638] sm:text-4xl">
-              Explore popular locations
+      <section className="mx-auto max-w-[1440px] px-5 pb-10 sm:px-8 lg:px-12">
+        <div className="mb-5 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+          <div>
+            <h2 className="text-2xl font-bold text-[#193629]">
+              Explore Popular Locations
             </h2>
-            <p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-[#78847C]">
-              Discover land opportunities in some of Nepal's
-              popular destinations.
+            <p className="mt-1 text-sm text-[#78847C]">
+              Discover land opportunities across Nepal.
             </p>
           </div>
 
-          <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {popularLocations.map((location) => (
-              <Link
-                key={location.name}
-                href={`/properties?location=${encodeURIComponent(location.name)}`}
-                className="group relative h-72 overflow-hidden rounded-2xl"
-              >
-                <Image
-                  src={location.image}
-                  alt={location.name}
-                  fill
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                  className="object-cover transition duration-500 group-hover:scale-110"
-                />
+          <Link
+            href="/properties"
+            className="flex w-fit items-center gap-2 text-sm font-semibold text-[#94683D] hover:text-[#244638]"
+          >
+            Explore all locations
+            <ArrowRight className="h-4 w-4" />
+          </Link>
+        </div>
 
-                <div className="absolute inset-0 bg-gradient-to-t from-[#193629]/90 via-[#193629]/10 to-transparent" />
-
-                <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-5">
-                  <div>
-                    <h3 className="text-xl font-bold text-white">
-                      {location.name}
-                    </h3>
-                    <p className="mt-1 text-sm text-white/75">
-                      {location.listings}
-                    </p>
-                  </div>
-
-                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white/15 text-white backdrop-blur-sm transition group-hover:bg-[#CBA477]">
-                    <ArrowUpRight size={20} />
-                  </span>
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+          {popularLocations.map((location) => (
+            <Link
+              key={location}
+              href={`/properties?location=${encodeURIComponent(location)}`}
+              className="group flex items-center justify-between rounded-xl border border-[#E3E3D9] bg-white px-4 py-4 transition-all hover:border-[#B88755] hover:bg-[#F1E7D9]/50"
+            >
+              <div className="flex items-center gap-3">
+                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#E8F0E9]">
+                  <MapPin className="h-5 w-5 text-[#244638]" />
                 </div>
-              </Link>
-            ))}
-          </div>
+                <span className="text-sm font-semibold text-[#34443B]">
+                  {location}
+                </span>
+              </div>
+
+              <ArrowUpRight className="h-4 w-4 text-[#78847C] transition-colors group-hover:text-[#B88755]" />
+            </Link>
+          ))}
         </div>
       </section>
 
       {/* Why JaggaPoint */}
-      <section className="bg-[#E8F0E9] py-20">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
-          <div className="text-center">
-            <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-[#B88755]">
-              Why JaggaPoint
-            </p>
-            <h2 className="text-3xl font-bold text-[#244638] sm:text-4xl">
-              Making land discovery simpler
-            </h2>
-            <p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-[#78847C]">
-              A convenient place to explore land listings and
-              connect with potential buyers and sellers.
-            </p>
+      <section className="mx-auto max-w-[1440px] px-5 pb-10 sm:px-8 lg:px-12">
+        <div className="grid grid-cols-1 gap-4 rounded-2xl bg-[#E8F0E9] p-6 sm:grid-cols-3 sm:p-8">
+          <div className="flex items-center gap-4 border-b border-[#244638]/20 pb-5 sm:border-r sm:border-b-0 sm:pb-0">
+            <MapPin className="h-11 w-11 shrink-0 text-[#244638]" />
+            <div>
+              <h3 className="font-semibold text-[#193629]">
+                Wide Coverage
+              </h3>
+              <p className="text-sm text-[#34443B]">
+                Across Nepal
+              </p>
+            </div>
           </div>
 
-          <div className="mt-12 grid gap-7 md:grid-cols-3">
-            {benefits.map((benefit) => {
-              const Icon = benefit.icon;
+          <div className="flex items-center gap-4 border-b border-[#244638]/20 pb-5 sm:border-r sm:border-b-0 sm:pl-6 sm:pb-0">
+            <ShieldCheck className="h-11 w-11 shrink-0 text-[#244638]" />
+            <div>
+              <h3 className="font-semibold text-[#193629]">
+                Verified Listings
+              </h3>
+              <p className="text-sm text-[#34443B]">
+                Reviewed properties
+              </p>
+            </div>
+          </div>
 
-              return (
-                <div
-                  key={benefit.title}
-                  className="rounded-2xl border border-[#DDE7D9] bg-white p-7 transition hover:-translate-y-1 hover:shadow-lg"
-                >
-                  <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-[#E8F0E9] text-[#355D49]">
-                    <Icon size={26} />
-                  </div>
-
-                  <h3 className="mt-6 text-lg font-bold text-[#244638]">
-                    {benefit.title}
-                  </h3>
-
-                  <p className="mt-3 text-sm leading-7 text-[#78847C]">
-                    {benefit.description}
-                  </p>
-                </div>
-              );
-            })}
+          <div className="flex items-center gap-4 sm:pl-6">
+            <Handshake className="h-11 w-11 shrink-0 text-[#244638]" />
+            <div>
+              <h3 className="font-semibold text-[#193629]">
+                Trusted Community
+              </h3>
+              <p className="text-sm text-[#34443B]">
+                Buyers & Sellers
+              </p>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Seller CTA */}
-      <section className="px-5 py-20 sm:px-8 lg:px-12">
-        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-3xl bg-[#244638] px-7 py-14 sm:px-12 lg:px-16 lg:py-16">
-          <div className="absolute -right-20 -top-32 h-80 w-80 rounded-full border border-white/10" />
-          <div className="absolute -right-5 -top-20 h-60 w-60 rounded-full border border-white/10" />
+      {/* Bottom CTA */}
+      <section className="mx-auto max-w-[1440px] px-5 pb-10 sm:px-8 lg:px-12">
+        <div className="relative flex flex-col items-center justify-between gap-5 overflow-hidden rounded-2xl bg-[#193629] px-7 py-8 sm:flex-row sm:px-10">
+          <div className="absolute -right-10 -bottom-24 h-64 w-64 rounded-full border border-white/10" />
+          <div className="absolute -right-2 -bottom-32 h-64 w-64 rounded-full border border-white/10" />
 
-          <div className="relative flex flex-col justify-between gap-10 lg:flex-row lg:items-center">
-            <div className="max-w-2xl">
-              <p className="mb-4 text-xs font-bold uppercase tracking-[0.2em] text-[#CBA477]">
-                Have land to sell?
-              </p>
-
-              <h2 className="text-3xl font-bold leading-tight text-white sm:text-4xl">
-                Your land deserves the right buyers.
-              </h2>
-
-              <p className="mt-5 max-w-xl text-sm leading-7 text-white/75">
-                List your land on JaggaPoint and make it
-                easier for interested buyers to discover
-                your property.
-              </p>
-            </div>
-
-            <Link
-              href="/sell"
-              className="inline-flex shrink-0 items-center justify-center gap-3 rounded-xl bg-[#CBA477] px-7 py-4 text-sm font-bold text-[#193629] transition hover:bg-[#F1E7D9]"
-            >
-              List your land
-              <ArrowRight size={18} />
-            </Link>
+          <div className="relative">
+            <p className="text-sm font-semibold tracking-wider text-[#CBA477] uppercase">
+              Your next opportunity starts here
+            </p>
+            <h2 className="mt-2 text-2xl font-bold text-white sm:text-3xl">
+              Find land. Build your future.
+            </h2>
+            <p className="mt-2 text-sm text-white/70">
+              Explore land listings or publish your own property.
+            </p>
           </div>
+
+          <Link
+            href="/properties"
+            className="relative inline-flex shrink-0 items-center gap-3 rounded-xl bg-[#CBA477] px-6 py-3.5 text-sm font-bold text-[#193629] transition-colors hover:bg-[#B88755]"
+          >
+            Start Your Journey
+            <ArrowRight className="h-5 w-5" />
+          </Link>
         </div>
       </section>
     </main>
