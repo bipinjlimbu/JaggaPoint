@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowUpRight, MapPin } from "lucide-react";
 
 import type { AuthUser } from "@/types/auth";
 
@@ -120,8 +121,8 @@ export default function Footer() {
 
     return (
         <footer className="bg-[#193629] text-white">
-            <div className="mx-auto max-w-7xl px-5 pb-8 pt-14 sm:px-8 lg:px-12">
-                <div className="grid gap-10 border-b border-white/15 pb-12 md:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
+            <div className="mx-auto max-w-[1600px] px-5 pt-14 pb-7 sm:px-8 lg:px-12">
+                <div className="grid gap-10 border-b border-white/15 pb-12 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr] lg:gap-12">
                     {/* Brand */}
                     <div className="max-w-sm">
                         <Link
@@ -133,7 +134,7 @@ export default function Footer() {
                                 src={FooterLogo}
                                 alt="JaggaPoint"
                                 priority
-                                className="h-auto w-[180px] object-contain"
+                                className="h-auto w-[190px] object-contain"
                             />
                         </Link>
 
@@ -144,27 +145,33 @@ export default function Footer() {
                             marketplace across Nepal.
                         </p>
 
-                        <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-2 text-xs text-[#E8F0E9]/80">
-                            <span className="h-2 w-2 rounded-full bg-[#CBA477]" />
-                            Your land, your next chapter
+                        <div className="mt-6 inline-flex items-center gap-2.5 rounded-full border border-[#CBA477]/30 bg-white/5 px-4 py-2.5">
+                            <MapPin size={15} className="text-[#CBA477]" />
+                            <span className="text-xs font-medium text-[#E8F0E9]/80">
+                                Your land, your next chapter
+                            </span>
                         </div>
                     </div>
 
                     {/* Marketplace and Discover */}
                     {Object.entries(footerLinks).map(([heading, items]) => (
                         <div key={heading}>
-                            <h2 className="text-sm font-bold text-white">
+                            <h2 className="text-sm font-bold tracking-wide text-[#CBA477]">
                                 {heading}
                             </h2>
 
-                            <ul className="mt-5 space-y-4">
+                            <ul className="mt-6 space-y-4">
                                 {items.map((item) => (
                                     <li key={item.label}>
                                         <Link
                                             href={item.href}
-                                            className="text-sm text-[#E8F0E9]/70 transition hover:text-[#CBA477]"
+                                            className="inline-flex items-center gap-1 text-sm text-[#E8F0E9]/70 transition-colors hover:text-[#CBA477]"
                                         >
                                             {item.label}
+                                            <ArrowUpRight
+                                                size={13}
+                                                className="opacity-0 transition-opacity group-hover:opacity-100"
+                                            />
                                         </Link>
                                     </li>
                                 ))}
@@ -174,7 +181,7 @@ export default function Footer() {
 
                     {/* Dynamic Account section */}
                     <div>
-                        <h2 className="text-sm font-bold text-white">
+                        <h2 className="text-sm font-bold tracking-wide text-[#CBA477]">
                             Account
                         </h2>
 
@@ -183,7 +190,7 @@ export default function Footer() {
                         ) : (
                             <>
                                 {user && (
-                                    <div className="mt-5 flex items-center gap-3">
+                                    <div className="mt-6 flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 p-3">
                                         {user.profile_picture ? (
                                             <img
                                                 src={
@@ -205,13 +212,13 @@ export default function Footer() {
                                                 className="h-10 w-10 rounded-full border border-white/20 object-cover"
                                             />
                                         ) : (
-                                            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#E8F0E9] text-sm font-bold uppercase text-[#244638]">
+                                            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#E8F0E9] text-sm font-bold uppercase text-[#244638]">
                                                 {user.username.charAt(0) || "U"}
                                             </span>
                                         )}
 
                                         <div className="min-w-0">
-                                            <p className="text-xs text-[#E8F0E9]/60">
+                                            <p className="text-xs text-[#E8F0E9]/55">
                                                 Signed in as
                                             </p>
                                             <p className="truncate text-sm font-semibold text-white">
@@ -221,12 +228,12 @@ export default function Footer() {
                                     </div>
                                 )}
 
-                                <ul className="mt-5 space-y-4">
+                                <ul className="mt-6 space-y-4">
                                     {accountLinks.map((item) => (
                                         <li key={item.label}>
                                             <Link
                                                 href={item.href}
-                                                className="text-sm text-[#E8F0E9]/70 transition hover:text-[#CBA477]"
+                                                className="text-sm text-[#E8F0E9]/70 transition-colors hover:text-[#CBA477]"
                                             >
                                                 {item.label}
                                             </Link>
@@ -239,20 +246,20 @@ export default function Footer() {
                 </div>
 
                 {/* Bottom section */}
-                <div className="flex flex-col gap-4 pt-6 text-xs text-[#E8F0E9]/60 sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex flex-col gap-4 pt-7 text-xs text-[#E8F0E9]/55 sm:flex-row sm:items-center sm:justify-between">
                     <p>© 2026 JaggaPoint. All rights reserved.</p>
 
-                    <div className="flex flex-wrap gap-5">
+                    <div className="flex flex-wrap gap-6">
                         <Link
                             href="/privacy"
-                            className="transition hover:text-[#CBA477]"
+                            className="transition-colors hover:text-[#CBA477]"
                         >
                             Privacy policy
                         </Link>
 
                         <Link
                             href="/terms"
-                            className="transition hover:text-[#CBA477]"
+                            className="transition-colors hover:text-[#CBA477]"
                         >
                             Terms of use
                         </Link>
