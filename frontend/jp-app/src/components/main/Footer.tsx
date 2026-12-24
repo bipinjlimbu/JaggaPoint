@@ -26,16 +26,6 @@ const footerLinks = {
     ],
 };
 
-function getDashboardHref(role: string): string {
-    switch (role) {
-        case "ADMIN":
-            return "/dashboard/admin";
-
-        default:
-            return "/dashboard";
-    }
-}
-
 export default function Footer() {
     const [user, setUser] = useState<AuthUser | null>(null);
     const [isCheckingAuth, setIsCheckingAuth] = useState(true);
@@ -120,10 +110,7 @@ export default function Footer() {
     const accountLinks = user
         ? [
             { label: "My profile", href: "/profile" },
-            {
-                label: "Dashboard",
-                href: getDashboardHref(user.role),
-            },
+            { label: "Dashboard", href: "/dashboard" },
         ]
         : [
             { label: "Log in", href: "/login" },
