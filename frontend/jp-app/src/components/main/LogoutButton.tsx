@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { LogOut } from "lucide-react";
 import { logoutUser } from "@/services/authService";
 import ConfirmationModal from "@/components/common/ConfirmationModal";
 
@@ -49,8 +50,9 @@ export default function LogoutButton({
                 type="button"
                 onClick={() => setIsConfirmOpen(true)}
                 disabled={loading}
-                className={`${className} disabled:cursor-not-allowed disabled:opacity-60`}
+                className={`inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold text-[#94683D] transition-colors hover:bg-[#F1E7D9] hover:text-[#244638] disabled:cursor-not-allowed disabled:opacity-60 ${className}`}
             >
+                <LogOut size={17} />
                 {loading ? "Logging out..." : "Log out"}
             </button>
 
