@@ -66,7 +66,7 @@ export default function ConfirmationModal({
 
     return createPortal(
         <div
-            className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm"
+            className="fixed inset-0 z-[9999] flex items-center justify-center bg-[#193629]/50 p-4 backdrop-blur-sm"
             onMouseDown={(event) => {
                 if (
                     event.target === event.currentTarget &&
@@ -81,13 +81,13 @@ export default function ConfirmationModal({
                 aria-modal="true"
                 aria-labelledby="confirmation-modal-title"
                 aria-describedby="confirmation-modal-description"
-                className="w-full max-w-md rounded-2xl border border-[#E3E3D9] bg-white p-6 shadow-2xl"
+                className="w-full max-w-md rounded-3xl border border-[#E3E3D9] bg-white p-6 shadow-2xl sm:p-7"
             >
                 <div className="flex items-start justify-between gap-4">
                     <div
-                        className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl ${iconBackgroundColor} ${iconColor}`}
+                        className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl ${iconBackgroundColor} ${iconColor}`}
                     >
-                        <AlertTriangle size={24} />
+                        <AlertTriangle size={23} strokeWidth={2} />
                     </div>
 
                     <button
@@ -95,7 +95,7 @@ export default function ConfirmationModal({
                         onClick={onCancel}
                         disabled={isDeleting}
                         aria-label="Close confirmation"
-                        className="rounded-lg p-2 text-[#78847C] transition hover:bg-[#E8F0E9] hover:text-[#244638] disabled:cursor-not-allowed disabled:opacity-50"
+                        className="rounded-full p-2 text-[#78847C] transition hover:bg-[#E8F0E9] hover:text-[#244638] disabled:cursor-not-allowed disabled:opacity-50"
                     >
                         <X size={19} />
                     </button>
@@ -103,7 +103,7 @@ export default function ConfirmationModal({
 
                 <h2
                     id="confirmation-modal-title"
-                    className="mt-5 text-xl font-bold text-[#244638]"
+                    className="mt-5 text-xl font-bold tracking-tight text-[#193629]"
                 >
                     {title}
                 </h2>
@@ -116,19 +116,19 @@ export default function ConfirmationModal({
                 </p>
 
                 {itemName && (
-                    <div className="mt-4 rounded-xl border border-[#E3E3D9] bg-[#F5F3EC] px-4 py-3">
+                    <div className="mt-4 rounded-2xl border border-[#E3E3D9] bg-[#F5F3EC] px-4 py-3">
                         <p className="break-words text-sm font-semibold text-[#34443B]">
                             {itemName}
                         </p>
                     </div>
                 )}
 
-                <div className="mt-6 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
+                <div className="mt-7 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
                     <button
                         type="button"
                         onClick={onCancel}
                         disabled={isDeleting}
-                        className="rounded-xl border border-[#E3E3D9] bg-white px-5 py-2.5 text-sm font-semibold text-[#244638] transition hover:bg-[#F5F3EC] disabled:cursor-not-allowed disabled:opacity-60"
+                        className="rounded-full border border-[#244638] bg-white px-6 py-3 text-sm font-semibold text-[#244638] transition hover:bg-[#E8F0E9] disabled:cursor-not-allowed disabled:opacity-60"
                     >
                         Cancel
                     </button>
@@ -137,7 +137,7 @@ export default function ConfirmationModal({
                         type="button"
                         onClick={onConfirm}
                         disabled={isDeleting}
-                        className={`inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold text-white transition disabled:cursor-not-allowed disabled:opacity-60 ${buttonColor} ${buttonHoverColor}`}
+                        className={`inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-white shadow-sm transition disabled:cursor-not-allowed disabled:opacity-60 ${buttonColor} ${buttonHoverColor}`}
                     >
                         {isDeleting ? (
                             <>
