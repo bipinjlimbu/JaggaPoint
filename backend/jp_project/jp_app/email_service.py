@@ -44,7 +44,7 @@ def send_in_background(subject, message, recipient):
 
 
 def welcome_email(user):
-    subject = "Welcome to ShareHope"
+    subject = "Welcome to JaggaPoint!"
 
     message = (
         f"Hello {user.first_name or user.username},\n\n"
