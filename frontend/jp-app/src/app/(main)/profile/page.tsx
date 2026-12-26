@@ -4,16 +4,17 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
-    UserRound,
-    Mail,
-    Phone,
-    ShieldCheck,
-    ShieldAlert,
-    Trash2,
-    LayoutDashboard,
-    RefreshCw,
+    ArrowUpRight,
     BadgeCheck,
-    ArrowRight,
+    CircleUserRound,
+    LayoutDashboard,
+    Mail,
+    MapPin,
+    Phone,
+    RefreshCw,
+    ShieldAlert,
+    ShieldCheck,
+    Trash2,
 } from "lucide-react";
 
 import type { ProfileUser, ProfileFieldProps } from "@/types/profile";
@@ -44,17 +45,17 @@ function getErrorMessage(error: unknown): string {
 
 function ProfileField({ label, value, icon }: ProfileFieldProps) {
     return (
-        <div className="flex min-w-0 items-start gap-4 rounded-2xl border border-[#E3E3D9] bg-white p-4 transition hover:border-[#CBA477] sm:p-5">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#E8F0E9] text-[#355D49]">
+        <div className="flex items-start gap-4 border-b border-[#E3E3D9] py-5 last:border-b-0">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E8F0E9] text-[#355D49]">
                 {icon}
             </div>
 
-            <div className="min-w-0 flex-1 pt-0.5">
-                <p className="text-xs font-medium text-[#78847C]">
+            <div className="min-w-0 flex-1">
+                <p className="text-xs font-medium uppercase tracking-[0.12em] text-[#78847C]">
                     {label}
                 </p>
 
-                <p className="mt-1.5 break-words text-sm font-semibold text-[#244638]">
+                <p className="mt-1.5 break-words text-sm font-semibold text-[#193629]">
                     {value?.trim() || "Not provided"}
                 </p>
             </div>
@@ -175,28 +176,32 @@ export default function ProfilePage() {
 
     if (profileError) {
         return (
-            <main className="flex min-h-[70vh] items-center justify-center bg-[#F5F3EC] px-5 py-16 sm:px-8">
-                <div className="w-full max-w-md rounded-3xl border border-[#E3E3D9] bg-white p-8 text-center shadow-sm sm:p-10">
-                    <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-[#F1E7D9] text-[#94683D]">
-                        <UserRound size={28} />
+            <main className="flex min-h-[75vh] items-center justify-center bg-[#F5F3EC] px-5 py-16">
+                <div className="w-full max-w-lg border border-[#E3E3D9] bg-white p-8 text-center sm:p-12">
+                    <div className="mx-auto flex h-14 w-14 items-center justify-center bg-[#F1E7D9] text-[#94683D]">
+                        <CircleUserRound size={27} />
                     </div>
 
-                    <h1 className="mt-5 text-2xl font-semibold tracking-tight text-[#193629]">
-                        Unable to load profile
+                    <p className="mt-6 text-xs font-semibold uppercase tracking-[0.2em] text-[#B88755]">
+                        Account workspace
+                    </p>
+
+                    <h1 className="mt-3 text-2xl font-semibold text-[#193629]">
+                        We couldn't load your profile
                     </h1>
 
                     <p className="mt-3 text-sm leading-6 text-[#78847C]">
-                        We couldn't retrieve your account information.
-                        Please try again.
+                        Something interrupted the request for your account
+                        information. Please try again.
                     </p>
 
                     <button
                         type="button"
                         onClick={() => void loadProfile()}
-                        className="mt-7 inline-flex items-center justify-center gap-2 rounded-full bg-[#244638] px-7 py-3 text-sm font-semibold text-white transition hover:bg-[#193629]"
+                        className="mt-7 inline-flex items-center gap-2 bg-[#244638] px-7 py-3 text-sm font-semibold text-white transition hover:bg-[#193629]"
                     >
                         <RefreshCw size={16} />
-                        Try again
+                        Retry
                     </button>
                 </div>
             </main>
@@ -205,25 +210,27 @@ export default function ProfilePage() {
 
     if (!user) {
         return (
-            <main className="flex min-h-[70vh] items-center justify-center bg-[#F5F3EC] px-5 py-16">
-                <div className="w-full max-w-md rounded-3xl border border-[#E3E3D9] bg-white p-8 text-center shadow-sm">
-                    <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-[#E8F0E9] text-[#355D49]">
-                        <UserRound size={28} />
+            <main className="flex min-h-[75vh] items-center justify-center bg-[#F5F3EC] px-5 py-16">
+                <div className="w-full max-w-lg border border-[#E3E3D9] bg-white p-8 text-center sm:p-12">
+                    <div className="mx-auto flex h-14 w-14 items-center justify-center bg-[#E8F0E9] text-[#355D49]">
+                        <CircleUserRound size={27} />
                     </div>
 
-                    <h1 className="mt-5 text-2xl font-semibold text-[#193629]">
-                        Sign in to view your profile
+                    <h1 className="mt-6 text-2xl font-semibold text-[#193629]">
+                        Your account starts here
                     </h1>
 
                     <p className="mt-3 text-sm leading-6 text-[#78847C]">
-                        Log in to see your account information and profile details.
+                        Sign in to access your JaggaPoint profile and account
+                        information.
                     </p>
 
                     <Link
                         href="/login"
-                        className="mt-7 inline-flex items-center justify-center rounded-full bg-[#244638] px-7 py-3 text-sm font-semibold text-white transition hover:bg-[#193629]"
+                        className="mt-7 inline-flex items-center gap-2 bg-[#244638] px-7 py-3 text-sm font-semibold text-white transition hover:bg-[#193629]"
                     >
                         Sign in
+                        <ArrowUpRight size={16} />
                     </Link>
                 </div>
             </main>
@@ -251,196 +258,261 @@ export default function ProfilePage() {
 
     return (
         <>
-            <main className="min-h-screen bg-[#F5F3EC] px-5 py-10 sm:px-8 sm:py-14">
-                <div className="mx-auto max-w-6xl">
-                    <div className="mb-9">
-                        <p className="text-sm font-semibold text-[#B88755]">
-                            Account settings
-                        </p>
+            <main className="min-h-screen bg-[#F5F3EC]">
+                <div className="mx-auto max-w-7xl px-5 py-10 sm:px-8 sm:py-14">
+                    <div className="mb-10 flex flex-col justify-between gap-4 border-b border-[#DCDDD2] pb-7 sm:flex-row sm:items-end">
+                        <div>
+                            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#B88755]">
+                                JaggaPoint / Account
+                            </p>
 
-                        <h1 className="mt-2 text-3xl font-semibold tracking-tight text-[#193629] sm:text-4xl">
-                            My Profile
-                        </h1>
+                            <h1 className="mt-3 text-3xl font-semibold tracking-tight text-[#193629] sm:text-4xl">
+                                Your account
+                            </h1>
 
-                        <p className="mt-3 max-w-2xl text-sm leading-7 text-[#78847C] sm:text-base">
-                            Manage your personal details, account security,
-                            and JaggaPoint account preferences.
+                            <p className="mt-2 text-sm text-[#78847C]">
+                                Your personal details and account preferences.
+                            </p>
+                        </div>
+
+                        <p className="text-xs font-medium uppercase tracking-[0.14em] text-[#78847C]">
+                            Account overview
                         </p>
                     </div>
 
-                    <div className="grid items-start gap-6 lg:grid-cols-[320px_minmax(0,1fr)]">
-                        <aside className="rounded-3xl border border-[#E3E3D9] bg-white p-6 shadow-sm sm:p-7">
-                            <div className="flex flex-col items-center text-center">
-                                {profilePicture ? (
-                                    <img
-                                        src={profilePicture}
-                                        alt={`${fullName || username}'s profile`}
-                                        className="h-28 w-28 rounded-full border-4 border-[#E8F0E9] bg-[#F5F3EC] object-cover"
-                                    />
+                    <div className="grid items-start gap-8 lg:grid-cols-[0.85fr_1.5fr]">
+                        <section className="overflow-hidden bg-[#193629] text-white">
+                            <div className="relative px-6 pb-8 pt-8 sm:px-8 sm:pt-10">
+                                <div className="absolute right-0 top-0 h-44 w-44 translate-x-1/3 -translate-y-1/3 rounded-full border border-white/10" />
+                                <div className="absolute right-7 top-7 h-28 w-28 rounded-full border border-white/10" />
+
+                                <div className="relative">
+                                    <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#CBA477]">
+                                        Profile identity
+                                    </p>
+
+                                    <div className="mt-8 flex h-24 w-24 items-center justify-center overflow-hidden rounded-full border-4 border-white/15 bg-[#355D49] text-3xl font-semibold text-[#F1E7D9]">
+                                        {profilePicture ? (
+                                            <img
+                                                src={profilePicture}
+                                                alt={`${fullName || username}'s profile`}
+                                                className="h-full w-full object-cover"
+                                            />
+                                        ) : (
+                                            (fullName || username).charAt(0).toUpperCase() || "U"
+                                        )}
+                                    </div>
+
+                                    <h2 className="mt-6 break-words text-2xl font-semibold tracking-tight">
+                                        {fullName || "Name not provided"}
+                                    </h2>
+
+                                    <p className="mt-1 text-sm text-white/60">
+                                        @{username}
+                                    </p>
+
+                                    <div className="mt-6 flex flex-wrap gap-2">
+                                        <span
+                                            className={`inline-flex items-center gap-2 border px-3 py-2 text-xs font-medium ${user.is_verified
+                                                ? "border-white/15 bg-white/10 text-white/90"
+                                                : "border-[#CBA477]/40 bg-[#CBA477]/15 text-[#E6C69D]"
+                                                }`}
+                                        >
+                                            {user.is_verified ? (
+                                                <BadgeCheck size={14} className="text-[#CBA477]" />
+                                            ) : (
+                                                <ShieldAlert size={14} className="text-[#CBA477]" />
+                                            )}
+
+                                            {user.is_verified
+                                                ? "Email verified"
+                                                : "Email unverified"}
+                                        </span>
+
+                                        {isAdmin && (
+                                            <span className="border border-[#CBA477]/40 bg-[#CBA477]/15 px-3 py-2 text-xs font-medium text-[#E6C69D]">
+                                                Administrator
+                                            </span>
+                                        )}
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div className="border-t border-white/10 px-6 py-6 sm:px-8">
+                                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-white/45">
+                                    Account destination
+                                </p>
+
+                                {user.is_verified ? (
+                                    <Link
+                                        href={dashboardLink}
+                                        className="mt-4 flex items-center justify-between gap-3 bg-[#CBA477] px-5 py-4 text-sm font-semibold text-[#193629] transition hover:bg-[#D9B88E]"
+                                    >
+                                        <span className="flex items-center gap-3">
+                                            <LayoutDashboard size={18} />
+                                            {isAdmin
+                                                ? "Admin dashboard"
+                                                : "User dashboard"}
+                                        </span>
+
+                                        <ArrowUpRight size={18} />
+                                    </Link>
                                 ) : (
-                                    <div className="flex h-28 w-28 items-center justify-center rounded-full border-4 border-[#E8F0E9] bg-[#F1E7D9] text-3xl font-semibold uppercase text-[#94683D]">
-                                        {(fullName || username).charAt(0) || "U"}
+                                    <div
+                                        aria-disabled="true"
+                                        className="mt-4 cursor-not-allowed bg-white/10 px-5 py-4 opacity-60"
+                                    >
+                                        <div className="flex items-center gap-3 text-sm font-semibold text-white/70">
+                                            <LayoutDashboard size={18} />
+                                            Dashboard locked
+                                        </div>
+
+                                        <p className="mt-2 text-xs leading-5 text-white/50">
+                                            Verify your email address to access
+                                            your dashboard.
+                                        </p>
                                     </div>
                                 )}
 
-                                <h2 className="mt-5 max-w-full break-words text-xl font-semibold text-[#193629]">
-                                    {fullName || "Name not provided"}
-                                </h2>
-
-                                <p className="mt-1 text-sm text-[#78847C]">
-                                    @{username}
-                                </p>
-
-                                <span
-                                    className={`mt-4 inline-flex items-center gap-2 rounded-full border px-3.5 py-2 text-xs font-semibold ${user.is_verified
-                                        ? "border-[#C8DCCB] bg-[#E8F0E9] text-[#355D49]"
-                                        : "border-[#E8D8BF] bg-[#F1E7D9] text-[#94683D]"
-                                        }`}
-                                >
-                                    {user.is_verified ? (
-                                        <BadgeCheck size={14} />
-                                    ) : (
-                                        <ShieldAlert size={14} />
-                                    )}
-
+                                <p className="mt-4 text-xs leading-5 text-white/50">
                                     {user.is_verified
-                                        ? "Verified account"
-                                        : "Email not verified"}
-                                </span>
-
-                                {isAdmin && (
-                                    <span className="mt-2 inline-flex items-center rounded-full bg-[#193629] px-3.5 py-1.5 text-xs font-semibold text-white">
-                                        Administrator
-                                    </span>
-                                )}
+                                        ? "Access your JaggaPoint workspace and manage your account activity."
+                                        : "Dashboard access becomes available after email verification."}
+                                </p>
                             </div>
+                        </section>
 
-                            <div className="my-7 border-t border-[#E3E3D9]" />
+                        <div className="min-w-0">
+                            <section className="border-b border-[#DCDDD2] pb-5">
+                                <div className="flex items-center justify-between gap-4">
+                                    <div>
+                                        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#B88755]">
+                                            01 / Personal information
+                                        </p>
 
-                            <div className="space-y-3">
-                                <Link
-                                    href={dashboardLink}
-                                    className="flex w-full items-center justify-center gap-2 rounded-full bg-[#244638] px-4 py-3.5 text-sm font-semibold text-white transition hover:bg-[#193629]"
-                                >
-                                    <LayoutDashboard size={17} />
-                                    Access Dashboard
-                                    <ArrowRight size={16} />
-                                </Link>
+                                        <h2 className="mt-2 text-xl font-semibold text-[#193629] sm:text-2xl">
+                                            Account details
+                                        </h2>
+                                    </div>
 
-                                {!user.is_verified && (
-                                    <button
-                                        type="button"
-                                        onClick={handleRequestEmailVerification}
-                                        disabled={isSendingOtp}
-                                        className="flex w-full items-center justify-center gap-2 rounded-full border border-[#CBA477] bg-[#F1E7D9] px-4 py-3.5 text-sm font-semibold text-[#94683D] transition hover:bg-[#E8D9C4] disabled:cursor-not-allowed disabled:opacity-60"
-                                    >
-                                        <ShieldCheck size={17} />
-                                        {isSendingOtp
-                                            ? "Sending verification code..."
-                                            : "Verify Email"}
-                                    </button>
-                                )}
-
-                                <button
-                                    type="button"
-                                    onClick={() => setIsDeleteOpen(true)}
-                                    disabled={isDeleting}
-                                    className="flex w-full items-center justify-center gap-2 rounded-full border border-red-200 bg-white px-4 py-3.5 text-sm font-semibold text-red-600 transition hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-60"
-                                >
-                                    <Trash2 size={17} />
-                                    Delete Account
-                                </button>
-                            </div>
-
-                            <p className="mt-5 text-center text-xs leading-5 text-[#78847C]">
-                                Keep your account information accurate and up to date.
-                            </p>
-                        </aside>
-
-                        <div className="min-w-0 space-y-6">
-                            <section className="rounded-3xl border border-[#E3E3D9] bg-white p-5 shadow-sm sm:p-7">
-                                <div>
-                                    <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#B88755]">
-                                        Account information
-                                    </p>
-
-                                    <h2 className="mt-2 text-xl font-semibold text-[#193629] sm:text-2xl">
-                                        Personal details
-                                    </h2>
-
-                                    <p className="mt-2 text-sm leading-6 text-[#78847C]">
-                                        Your personal information associated
-                                        with your JaggaPoint account.
-                                    </p>
+                                    <div className="hidden h-11 w-11 items-center justify-center border border-[#DCDDD2] text-[#355D49] sm:flex">
+                                        <CircleUserRound size={20} />
+                                    </div>
                                 </div>
 
-                                <div className="mt-7 grid gap-4 sm:grid-cols-2">
+                                <div className="mt-5 grid gap-x-10 sm:grid-cols-2">
                                     <ProfileField
                                         label="Username"
                                         value={user.username}
-                                        icon={<UserRound size={19} />}
+                                        icon={<CircleUserRound size={18} />}
                                     />
 
                                     <ProfileField
                                         label="Email address"
                                         value={user.email}
-                                        icon={<Mail size={19} />}
+                                        icon={<Mail size={18} />}
                                     />
 
                                     <ProfileField
                                         label="Phone number"
                                         value={user.phone}
-                                        icon={<Phone size={19} />}
+                                        icon={<Phone size={18} />}
                                     />
 
                                     <ProfileField
                                         label="Account type"
                                         value={isAdmin ? "Administrator" : "User"}
-                                        icon={<ShieldCheck size={19} />}
+                                        icon={<ShieldCheck size={18} />}
                                     />
                                 </div>
                             </section>
 
-                            <section className="rounded-3xl border border-[#E3E3D9] bg-white p-5 shadow-sm sm:p-7">
-                                <div className="flex items-start gap-4">
-                                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#E8F0E9] text-[#355D49]">
-                                        <ShieldCheck size={21} />
+                            <section className="border-b border-[#DCDDD2] py-7">
+                                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#B88755]">
+                                    02 / Security
+                                </p>
+
+                                <div className="mt-4 flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
+                                    <div className="flex items-start gap-4">
+                                        <div className="flex h-11 w-11 shrink-0 items-center justify-center bg-[#E8F0E9] text-[#355D49]">
+                                            <ShieldCheck size={20} />
+                                        </div>
+
+                                        <div>
+                                            <h3 className="text-base font-semibold text-[#193629]">
+                                                Email verification
+                                            </h3>
+
+                                            <p className="mt-1 max-w-lg text-sm leading-6 text-[#78847C]">
+                                                {user.is_verified
+                                                    ? "Your email address has been successfully verified."
+                                                    : "Verify your email address to help secure your account."}
+                                            </p>
+                                        </div>
                                     </div>
 
-                                    <div className="min-w-0">
-                                        <h2 className="text-base font-semibold text-[#193629]">
-                                            Account security
-                                        </h2>
+                                    {user.is_verified ? (
+                                        <span className="inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-[#355D49]">
+                                            <BadgeCheck size={17} />
+                                            Verified
+                                        </span>
+                                    ) : (
+                                        <button
+                                            type="button"
+                                            onClick={handleRequestEmailVerification}
+                                            disabled={isSendingOtp}
+                                            className="inline-flex shrink-0 items-center justify-center gap-2 border border-[#B88755] px-5 py-3 text-sm font-semibold text-[#94683D] transition hover:bg-[#F1E7D9] disabled:cursor-not-allowed disabled:opacity-60"
+                                        >
+                                            {isSendingOtp
+                                                ? "Sending code..."
+                                                : "Verify email"}
+                                            <ArrowUpRight size={16} />
+                                        </button>
+                                    )}
+                                </div>
+                            </section>
 
-                                        <p className="mt-2 text-sm leading-6 text-[#78847C]">
-                                            {user.is_verified
-                                                ? "Your email address is verified. Your account can use the available JaggaPoint features."
-                                                : "Your email address has not been verified. Verify it to help secure your account and access verified-account features."}
+                            <section className="pt-7">
+                                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#B88755]">
+                                    03 / Account management
+                                </p>
+
+                                <div className="mt-4 flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
+                                    <div>
+                                        <h3 className="text-base font-semibold text-[#193629]">
+                                            Delete account
+                                        </h3>
+
+                                        <p className="mt-1 max-w-lg text-sm leading-6 text-[#78847C]">
+                                            Permanently remove your JaggaPoint
+                                            account and associated access.
                                         </p>
-
-                                        {!user.is_verified && (
-                                            <button
-                                                type="button"
-                                                onClick={handleRequestEmailVerification}
-                                                disabled={isSendingOtp}
-                                                className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-[#355D49] transition hover:text-[#193629] disabled:opacity-60"
-                                            >
-                                                {isSendingOtp
-                                                    ? "Sending code..."
-                                                    : "Verify your email"}
-
-                                                <ArrowRight size={15} />
-                                            </button>
-                                        )}
                                     </div>
+
+                                    <button
+                                        type="button"
+                                        onClick={() => setIsDeleteOpen(true)}
+                                        disabled={isDeleting}
+                                        className="inline-flex shrink-0 items-center justify-center gap-2 border border-red-200 px-5 py-3 text-sm font-semibold text-red-600 transition hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-60"
+                                    >
+                                        <Trash2 size={16} />
+                                        Delete account
+                                    </button>
                                 </div>
                             </section>
                         </div>
                     </div>
 
-                    <p className="mt-7 text-center text-xs text-[#78847C]">
-                        JaggaPoint — Find your place, make your move.
-                    </p>
+                    <div className="mt-12 flex flex-col justify-between gap-3 border-t border-[#DCDDD2] pt-5 sm:flex-row sm:items-center">
+                        <p className="text-xs text-[#78847C]">
+                            Your JaggaPoint account, all in one place.
+                        </p>
+
+                        <div className="flex items-center gap-2 text-xs font-medium text-[#355D49]">
+                            <MapPin size={14} />
+                            Built for land opportunities in Nepal
+                        </div>
+                    </div>
                 </div>
             </main>
 
