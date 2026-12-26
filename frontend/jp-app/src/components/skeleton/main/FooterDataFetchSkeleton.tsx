@@ -12,8 +12,6 @@ export default function FooterDataFetchSkeleton() {
 
             <div className="mt-6 space-y-4">
                 <div className="h-3 w-24 rounded-full bg-white/15" />
-                <div className="h-3 w-28 rounded-full bg-white/15" />
-                <div className="h-3 w-20 rounded-full bg-white/15" />
             </div>
         </div>
     );
