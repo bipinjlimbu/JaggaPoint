@@ -10,7 +10,7 @@ import { requestPasswordResetOtp } from "@/services/authService";
 import { useToast } from "@/components/toast/ToastProvider";
 import ForgotPasswordSkeleton from "@/components/skeleton/auth/ForgotPasswordSkeleton";
 import type { ForgotPasswordPayload } from "@/types/auth";
-import FooterLogo from "@/images/FooterLogo.png";
+import NavLogo from "@/images/NavLogo.png";
 import { getAuthStatus } from "@/lib/authStatus";
 
 function getErrorMessage(error: unknown): string {
@@ -114,7 +114,7 @@ export default function ForgotPasswordPage() {
                 <header className="mb-12 flex items-center justify-between border-b border-[#DCDDD1] pb-6 sm:mb-16">
                     <Link href="/" aria-label="JaggaPoint home">
                         <Image
-                            src={FooterLogo}
+                            src={NavLogo}
                             alt="JaggaPoint"
                             priority
                             className="h-auto w-[130px] object-contain sm:w-[150px]"
