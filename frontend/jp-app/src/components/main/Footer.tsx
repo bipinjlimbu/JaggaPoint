@@ -111,7 +111,6 @@ export default function Footer() {
     const accountLinks = user
         ? [
             { label: "My profile", href: "/profile" },
-            { label: "Dashboard", href: "/dashboard" },
         ]
         : [
             { label: "Log in", href: "/login" },
