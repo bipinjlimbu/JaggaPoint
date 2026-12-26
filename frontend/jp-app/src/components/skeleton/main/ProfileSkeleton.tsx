@@ -31,8 +31,14 @@ export default function ProfileSkeleton() {
 
                     <div className="min-w-0">
                         <section className="border-b border-[#DCDDD2] pb-5">
-                            <div className="h-3 w-40 rounded bg-[#E3E3D9]" />
-                            <div className="mt-3 h-7 w-48 rounded bg-[#E3E3D9]" />
+                            <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+                                <div>
+                                    <div className="h-3 w-40 rounded bg-[#E3E3D9]" />
+                                    <div className="mt-3 h-7 w-48 rounded bg-[#E3E3D9]" />
+                                </div>
+
+                                <div className="h-11 w-32 bg-[#E3E3D9]" />
+                            </div>
 
                             <div className="mt-5 grid gap-x-10 sm:grid-cols-2">
                                 {Array.from({ length: 4 }).map((_, index) => (
