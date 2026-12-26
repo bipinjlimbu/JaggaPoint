@@ -15,9 +15,10 @@ import {
     ShieldAlert,
     ShieldCheck,
     Trash2,
+    Pencil,
 } from "lucide-react";
 
-import type { ProfileUser, ProfileFieldProps } from "@/types/profile";
+import type { ProfileUser } from "@/types/profile";
 
 import {
     deleteProfile,
@@ -26,6 +27,7 @@ import {
 } from "@/services/profileService";
 
 import ProfileSkeleton from "@/components/skeleton/main/ProfileSkeleton";
+import ProfileForm from "@/components/form/ProfileForm";
 import { useToast } from "@/components/toast/ToastProvider";
 import { getAuthStatus, setAuthStatus } from "@/lib/authStatus";
 import ConfirmationModal from "@/components/common/ConfirmationModal";
@@ -42,6 +44,12 @@ function getErrorMessage(error: unknown): string {
 
     return "Something went wrong. Please try again.";
 }
+
+type ProfileFieldProps = {
+    label: string;
+    value?: string | null;
+    icon: React.ReactNode;
+};
 
 function ProfileField({ label, value, icon }: ProfileFieldProps) {
     return (
@@ -74,6 +82,7 @@ export default function ProfilePage() {
     const [isDeleteOpen, setIsDeleteOpen] = useState(false);
     const [isDeleting, setIsDeleting] = useState(false);
     const [isSendingOtp, setIsSendingOtp] = useState(false);
+    const [isEditOpen, setIsEditOpen] = useState(false);
 
     const redirectingRef = useRef(false);
 
@@ -168,6 +177,13 @@ export default function ProfilePage() {
         } finally {
             setIsDeleting(false);
         }
+    }
+
+    function handleProfileUpdated(updatedUser: ProfileUser) {
+        setUser(updatedUser);
+        setIsEditOpen(false);
+
+        showToast("Your profile has been updated successfully.", "success");
     }
 
     if (!isAuthChecked || isLoading || redirectingRef.current) {
@@ -384,7 +400,7 @@ export default function ProfilePage() {
 
                         <div className="min-w-0">
                             <section className="border-b border-[#DCDDD2] pb-5">
-                                <div className="flex items-center justify-between gap-4">
+                                <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
                                     <div>
                                         <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#B88755]">
                                             01 / Personal information
@@ -395,9 +411,14 @@ export default function ProfilePage() {
                                         </h2>
                                     </div>
 
-                                    <div className="hidden h-11 w-11 items-center justify-center border border-[#DCDDD2] text-[#355D49] sm:flex">
-                                        <CircleUserRound size={20} />
-                                    </div>
+                                    <button
+                                        type="button"
+                                        onClick={() => setIsEditOpen(true)}
+                                        className="inline-flex items-center justify-center gap-2 self-start border border-[#244638] px-5 py-3 text-sm font-semibold text-[#244638] transition hover:bg-[#E8F0E9] sm:self-auto"
+                                    >
+                                        <Pencil size={16} />
+                                        Edit profile
+                                    </button>
                                 </div>
 
                                 <div className="mt-5 grid gap-x-10 sm:grid-cols-2">
@@ -515,6 +536,15 @@ export default function ProfilePage() {
                     </div>
                 </div>
             </main>
+
+            {isEditOpen && user && (
+                <ProfileForm
+                    user={user}
+                    apiBaseUrl={API_URL ?? ""}
+                    onClose={() => setIsEditOpen(false)}
+                    onUpdated={handleProfileUpdated}
+                />
+            )}
 
             <ConfirmationModal
                 isOpen={isDeleteOpen}
