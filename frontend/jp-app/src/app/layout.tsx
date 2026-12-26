@@ -14,8 +14,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "ShareHope",
-  description: "Campaign-based donations and audit system",
+  title: "JaggaPoint",
+  description: "Real Estate Buying & Selling Platform",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
