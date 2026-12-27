@@ -10,7 +10,16 @@ import {
     type FormEvent,
 } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
+import {
+    ArrowLeft,
+    Mail,
+    ShieldCheck,
+    RefreshCw,
+    ArrowRight,
+} from "lucide-react";
+
 import VerifyEmailSkeleton from "@/components/skeleton/auth/VerifyEmailSkeleton";
 import EmailVerificationSuccess from "@/components/auth/EmailVerificationSuccess";
 import EmailVerificationFailed from "@/components/auth/EmailVerificationFailed";
@@ -23,6 +32,7 @@ import {
 } from "@/services/profileService";
 import type { VerificationStatus } from "@/types/toast";
 import { getAuthStatus } from "@/lib/authStatus";
+import NavLogo from "@/images/NavLogo.png";
 
 export default function VerifyEmailPage() {
     const router = useRouter();
@@ -406,51 +416,36 @@ export default function VerifyEmailPage() {
 
     if (profileCheckFailed) {
         return (
-            <main className="flex min-h-[75vh] items-center justify-center bg-[#F5F3EC] px-5 py-16">
-                <section className="w-full max-w-lg rounded-3xl border border-[#E3E3D9] bg-white p-8 text-center shadow-[0_12px_40px_rgba(25,54,41,0.06)] sm:p-10">
-                    <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-[#F1E7D9] text-[#94683D]">
-                        <svg
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            className="h-8 w-8"
-                            aria-hidden="true"
-                        >
-                            <path
-                                d="M12 8v4m0 4h.01M10.3 3.9 2.8 17a2 2 0 0 0 1.7 3h15a2 2 0 0 0 1.7-3l-7.5-13.1a2 2 0 0 0-3.4 0Z"
-                                stroke="currentColor"
-                                strokeWidth="1.7"
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                            />
-                        </svg>
-                    </div>
-
-                    <p className="mt-6 text-xs font-bold uppercase tracking-[0.2em] text-[#B88755]">
+            <main className="flex min-h-[75vh] items-center justify-center bg-[#F5F3EC] px-5 py-16 sm:px-8">
+                <section className="w-full max-w-2xl border border-[#E3E3D9] bg-white px-7 py-12 sm:px-12 sm:py-14">
+                    <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#94683D]">
                         Account verification
                     </p>
 
-                    <h1 className="mt-3 text-2xl font-bold tracking-tight text-[#193629]">
+                    <h1 className="mt-5 text-3xl font-semibold tracking-tight text-[#193629] sm:text-4xl">
                         Unable to check your account
                     </h1>
 
-                    <p className="mx-auto mt-3 max-w-sm text-sm leading-6 text-[#78847C]">
+                    <p className="mt-5 max-w-lg text-sm leading-7 text-[#78847C]">
                         We couldn&apos;t retrieve your account verification
                         status. Please try again.
                     </p>
 
-                    <button
-                        type="button"
-                        onClick={() => window.location.reload()}
-                        className="mt-7 inline-flex w-full items-center justify-center rounded-full bg-[#244638] px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-[#193629] focus:outline-none focus:ring-2 focus:ring-[#568568] focus:ring-offset-2 sm:w-auto"
-                    >
-                        Try again
-                    </button>
+                    <div className="mt-9 flex flex-wrap items-center gap-5 border-t border-[#E3E3D9] pt-7">
+                        <button
+                            type="button"
+                            onClick={() => window.location.reload()}
+                            className="inline-flex items-center gap-2 bg-[#244638] px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-[#193629]"
+                        >
+                            Try again
+                            <ArrowRight size={16} />
+                        </button>
 
-                    <div className="mt-6 border-t border-[#E3E3D9] pt-5">
                         <Link
                             href="/profile"
-                            className="text-sm font-semibold text-[#355D49] transition hover:text-[#193629]"
+                            className="inline-flex items-center gap-2 text-sm font-semibold text-[#355D49] transition hover:text-[#193629]"
                         >
+                            <ArrowLeft size={15} />
                             Back to profile
                         </Link>
                     </div>
@@ -476,255 +471,265 @@ export default function VerifyEmailPage() {
     const isOtpComplete = digits.every((digit) => digit !== "");
 
     return (
-        <main className="relative overflow-hidden bg-[#F5F3EC] px-5 py-14 sm:px-8 sm:py-20">
-            <div className="pointer-events-none absolute -right-28 -top-28 h-80 w-80 rounded-full border border-[#B88755]/15" />
-            <div className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full border border-[#B88755]/15" />
-            <div className="pointer-events-none absolute -bottom-40 -left-32 h-96 w-96 rounded-full border border-[#244638]/10" />
+        <main className="relative min-h-screen overflow-hidden bg-[#F5F3EC] px-4 py-10 text-[#244638] sm:px-6 sm:py-14 lg:px-8 lg:py-16">
+            <div className="pointer-events-none absolute -right-32 top-20 h-[420px] w-[420px] rounded-full border border-[#E3E3D9] opacity-70" />
+            <div className="pointer-events-none absolute -right-20 top-32 h-[300px] w-[300px] rounded-full border border-[#E3E3D9] opacity-70" />
 
-            <div className="relative mx-auto grid w-full max-w-5xl overflow-hidden rounded-[2rem] border border-[#E3E3D9] bg-white shadow-[0_24px_80px_rgba(25,54,41,0.08)] lg:grid-cols-[0.9fr_1.1fr]">
-                <aside className="relative flex min-h-[300px] flex-col justify-between overflow-hidden bg-[#193629] p-8 text-white sm:p-10 lg:min-h-[620px] lg:p-12">
-                    <div className="pointer-events-none absolute -right-28 -top-20 h-80 w-80 rounded-full border border-white/10" />
-                    <div className="pointer-events-none absolute -right-16 -top-8 h-56 w-56 rounded-full border border-white/10" />
-                    <div className="pointer-events-none absolute -bottom-24 -left-20 h-64 w-64 rounded-full bg-[#568568]/10 blur-2xl" />
+            <div className="relative mx-auto max-w-7xl">
+                <header className="mb-12 flex items-center justify-between border-b border-[#DCDDD1] pb-6 sm:mb-16">
+                    <Link href="/" aria-label="JaggaPoint home">
+                        <Image
+                            src={NavLogo}
+                            alt="JaggaPoint"
+                            priority
+                            className="h-auto w-[130px] object-contain sm:w-[150px]"
+                        />
+                    </Link>
 
-                    <div className="relative">
-                        <div className="flex items-center gap-3">
-                            <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/10">
-                                <svg
-                                    viewBox="0 0 24 24"
-                                    fill="none"
-                                    className="h-5 w-5"
-                                    aria-hidden="true"
-                                >
-                                    <path
-                                        d="M3 10.5 12 3l9 7.5M5.5 9v11h13V9M9 20v-6h6v6"
-                                        stroke="currentColor"
-                                        strokeWidth="1.7"
-                                        strokeLinecap="round"
-                                        strokeLinejoin="round"
-                                    />
-                                </svg>
+                    <p className="hidden text-sm text-[#78847C] sm:block">
+                        Land opportunities across Nepal
+                    </p>
+
+                    <Link
+                        href="/profile"
+                        className="inline-flex items-center gap-2 text-sm font-semibold text-[#244638] transition hover:text-[#568568]"
+                    >
+                        <ArrowLeft size={16} />
+                        Back to profile
+                    </Link>
+                </header>
+
+                <div className="grid items-start gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
+                    <section>
+                        <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#94683D]">
+                            Account security
+                        </p>
+
+                        <h1 className="mt-8 max-w-lg text-4xl font-semibold leading-tight tracking-tight text-[#193629] sm:text-5xl">
+                            Verify your email to complete your account.
+                        </h1>
+
+                        <p className="mt-8 max-w-md text-base leading-8 text-[#78847C]">
+                            Confirm your email address using the one-time
+                            verification code sent to your inbox. This helps
+                            keep your JaggaPoint account secure.
+                        </p>
+
+                        <div className="mt-12 flex max-w-md items-start gap-4 border-t border-[#DCDDD1] pt-7">
+                            <div className="flex h-10 w-10 shrink-0 items-center justify-center bg-[#E8F0E9] text-[#244638]">
+                                <Mail size={19} />
                             </div>
 
-                            <span className="text-lg font-bold tracking-tight">
-                                JaggaPoint
-                            </span>
-                        </div>
+                            <div className="min-w-0">
+                                <h3 className="text-sm font-semibold text-[#193629]">
+                                    Email verification
+                                </h3>
 
-                        <div className="mt-14 max-w-sm lg:mt-24">
-                            <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#CBA477]">
-                                Your account, protected
-                            </p>
-
-                            <h1 className="mt-5 text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
-                                A verified account builds a stronger foundation.
-                            </h1>
-
-                            <p className="mt-5 text-sm leading-7 text-white/65">
-                                Confirm your email address to access your
-                                JaggaPoint account features and continue with
-                                confidence.
-                            </p>
-                        </div>
-                    </div>
-
-                    <div className="relative mt-12 border-t border-white/15 pt-6">
-                        <div className="flex items-center gap-3">
-                            <div className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-[#CBA477]">
-                                <svg
-                                    viewBox="0 0 24 24"
-                                    fill="none"
-                                    className="h-4 w-4"
-                                    aria-hidden="true"
-                                >
-                                    <path
-                                        d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6l-7-3Z"
-                                        stroke="currentColor"
-                                        strokeWidth="1.6"
-                                        strokeLinejoin="round"
-                                    />
-                                    <path
-                                        d="m9 12 2 2 4-4"
-                                        stroke="currentColor"
-                                        strokeWidth="1.6"
-                                        strokeLinecap="round"
-                                        strokeLinejoin="round"
-                                    />
-                                </svg>
-                            </div>
-
-                            <div>
-                                <p className="text-sm font-semibold text-white">
-                                    Secure account access
-                                </p>
-                                <p className="mt-1 text-xs text-white/50">
-                                    A simple step to protect your account.
+                                <p className="mt-2 text-sm leading-6 text-[#78847C]">
+                                    Enter the six-digit code sent to your
+                                    registered email address.
                                 </p>
                             </div>
                         </div>
-                    </div>
-                </aside>
 
-                <section className="flex flex-col justify-center px-6 py-10 sm:px-10 sm:py-12 lg:px-14">
-                    <div className="mx-auto w-full max-w-md">
-                        <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#E8F0E9] text-[#244638]">
-                            <svg
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                className="h-7 w-7"
-                                aria-hidden="true"
-                            >
-                                <rect
-                                    x="3"
-                                    y="5"
-                                    width="18"
-                                    height="14"
-                                    rx="2.5"
-                                    stroke="currentColor"
-                                    strokeWidth="1.7"
-                                />
-                                <path
-                                    d="m4 7 8 6 8-6"
-                                    stroke="currentColor"
-                                    strokeWidth="1.7"
-                                    strokeLinecap="round"
-                                    strokeLinejoin="round"
-                                />
-                            </svg>
-                        </div>
-
-                        <div className="mt-7">
-                            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#B88755]">
-                                Email verification
+                        <div className="mt-14 hidden max-w-md border-l-2 border-[#B88755] bg-[#E8F0E9]/60 p-7 sm:block">
+                            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#94683D]">
+                                Keep your account secure
                             </p>
 
-                            <h2 className="mt-3 text-3xl font-bold tracking-tight text-[#193629] sm:text-4xl">
-                                Verify your email
-                            </h2>
+                            <h3 className="mt-5 text-xl font-semibold leading-8 text-[#193629]">
+                                Your account security matters.
+                            </h3>
 
-                            <p className="mt-4 text-sm leading-7 text-[#78847C]">
-                                Enter the six-digit verification code sent to
-                                your email address. The code expires after a
-                                limited time.
+                            <p className="mt-4 text-sm leading-6 text-[#78847C]">
+                                Never share your verification code with
+                                anyone. JaggaPoint will never ask you to
+                                disclose your OTP to another person.
                             </p>
                         </div>
+                    </section>
 
-                        <form onSubmit={handleVerify} className="mt-9">
-                            <label
-                                htmlFor="otp-0"
-                                className="mb-3 block text-sm font-semibold text-[#244638]"
-                            >
-                                Verification code
-                            </label>
+                    <section className="min-w-0">
+                        <div className="border border-[#E3E3D9] bg-white shadow-[0_12px_45px_rgba(25,54,41,0.045)]">
+                            <div className="border-b border-[#EAEAE3] px-6 py-7 sm:px-9 sm:py-8">
+                                <div className="flex items-center justify-between gap-4">
+                                    <div>
+                                        <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#94683D]">
+                                            Email verification
+                                        </p>
 
-                            <div className="flex justify-between gap-2 sm:gap-3">
-                                {digits.map((digit, index) => (
-                                    <input
-                                        key={index}
-                                        id={index === 0 ? "otp-0" : undefined}
-                                        ref={(element) => {
-                                            inputRefs.current[index] = element;
-                                        }}
-                                        type="text"
-                                        inputMode="numeric"
-                                        autoComplete={
-                                            index === 0
-                                                ? "one-time-code"
-                                                : "off"
-                                        }
-                                        pattern="[0-9]*"
-                                        maxLength={6}
-                                        aria-label={`Verification digit ${index + 1}`}
-                                        aria-invalid={Boolean(fieldError)}
-                                        value={digit}
-                                        disabled={isLoading || isResending}
-                                        onChange={(event) =>
-                                            handleChange(index, event)
-                                        }
-                                        onKeyDown={(event) =>
-                                            handleKeyDown(index, event)
-                                        }
-                                        onPaste={handlePaste}
-                                        className={`h-12 min-w-0 flex-1 rounded-xl border bg-[#F5F3EC] text-center text-xl font-bold text-[#193629] outline-none transition focus:border-[#568568] focus:bg-white focus:ring-4 focus:ring-[#568568]/10 sm:h-14 sm:max-w-12 ${fieldError
-                                            ? "border-red-400"
-                                            : "border-[#E3E3D9]"
-                                            }`}
-                                    />
-                                ))}
+                                        <h2 className="mt-4 text-3xl font-semibold tracking-tight text-[#193629]">
+                                            Verify your email
+                                        </h2>
+
+                                        <p className="mt-3 max-w-md text-sm leading-6 text-[#78847C]">
+                                            Enter the six-digit code sent to
+                                            your registered email address.
+                                        </p>
+                                    </div>
+
+                                    <div className="hidden h-12 w-12 shrink-0 items-center justify-center bg-[#F1E7D9] text-[#94683D] sm:flex">
+                                        <ShieldCheck size={23} />
+                                    </div>
+                                </div>
                             </div>
 
-                            {fieldError && (
-                                <p
-                                    role="alert"
-                                    className="mt-3 text-sm text-red-600"
+                            <div className="px-6 py-8 sm:px-9 sm:py-10">
+                                <form
+                                    onSubmit={handleVerify}
+                                    className="space-y-8"
                                 >
-                                    {fieldError}
-                                </p>
-                            )}
+                                    <div>
+                                        <div className="mb-6 flex items-center gap-3">
+                                            <span className="flex h-7 w-7 items-center justify-center bg-[#E8F0E9] text-xs font-bold text-[#244638]">
+                                                01
+                                            </span>
 
-                            <button
-                                type="submit"
-                                disabled={
-                                    !isOtpComplete || isLoading || isResending
-                                }
-                                className="mt-8 flex w-full items-center justify-center gap-2 rounded-full bg-[#244638] px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-[#193629] focus:outline-none focus:ring-2 focus:ring-[#568568] focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
-                            >
-                                Verify email
-                                <svg
-                                    viewBox="0 0 24 24"
-                                    fill="none"
-                                    className="h-4 w-4"
-                                    aria-hidden="true"
-                                >
-                                    <path
-                                        d="M5 12h14m-6-6 6 6-6 6"
-                                        stroke="currentColor"
-                                        strokeWidth="1.8"
-                                        strokeLinecap="round"
-                                        strokeLinejoin="round"
-                                    />
-                                </svg>
-                            </button>
-                        </form>
+                                            <h3 className="text-sm font-semibold text-[#193629]">
+                                                Verification code
+                                            </h3>
 
-                        <div className="mt-7 rounded-2xl border border-[#E3E3D9] bg-[#F5F3EC]/70 px-4 py-4">
-                            <p className="text-center text-sm text-[#78847C]">
-                                Didn&apos;t receive the code?{" "}
-                                <button
-                                    type="button"
-                                    onClick={handleInitialSend}
-                                    disabled={isResending || isLoading}
-                                    className="font-bold text-[#355D49] transition hover:text-[#193629] disabled:cursor-not-allowed disabled:opacity-50"
-                                >
-                                    {isResending ? "Sending..." : "Resend OTP"}
-                                </button>
-                            </p>
+                                            <div className="h-px flex-1 bg-[#EAEAE3]" />
+                                        </div>
+
+                                        <label
+                                            htmlFor="otp-0"
+                                            className="mb-3 block text-sm font-medium text-[#34443B]"
+                                        >
+                                            Enter your six-digit OTP
+                                        </label>
+
+                                        <div className="flex items-center justify-between gap-2 sm:gap-3">
+                                            {digits.map((digit, index) => (
+                                                <input
+                                                    key={index}
+                                                    id={index === 0 ? "otp-0" : undefined}
+                                                    ref={(element) => {
+                                                        inputRefs.current[index] = element;
+                                                    }}
+                                                    type="text"
+                                                    inputMode="numeric"
+                                                    autoComplete={
+                                                        index === 0
+                                                            ? "one-time-code"
+                                                            : "off"
+                                                    }
+                                                    pattern="[0-9]*"
+                                                    maxLength={6}
+                                                    aria-label={`Verification digit ${index + 1}`}
+                                                    aria-invalid={Boolean(fieldError)}
+                                                    value={digit}
+                                                    disabled={isLoading || isResending}
+                                                    onChange={(event) =>
+                                                        handleChange(index, event)
+                                                    }
+                                                    onKeyDown={(event) =>
+                                                        handleKeyDown(index, event)
+                                                    }
+                                                    onPaste={handlePaste}
+                                                    className={`h-12 min-w-0 flex-1 border bg-white px-1 text-center text-lg font-semibold text-[#244638] outline-none transition focus:border-[#568568] focus:ring-4 focus:ring-[#E8F0E9] sm:h-14 sm:text-xl ${fieldError
+                                                        ? "border-red-400"
+                                                        : "border-[#E3E3D9]"
+                                                        }`}
+                                                />
+                                            ))}
+                                        </div>
+
+                                        {fieldError && (
+                                            <p
+                                                role="alert"
+                                                className="mt-3 text-sm text-red-600"
+                                            >
+                                                {fieldError}
+                                            </p>
+                                        )}
+
+                                        <div className="mt-4 flex items-center gap-2 text-xs text-[#78847C]">
+                                            <ShieldCheck
+                                                size={15}
+                                                className="shrink-0 text-[#568568]"
+                                            />
+                                            Keep your verification code private.
+                                        </div>
+                                    </div>
+
+                                    <div className="border-t border-[#EAEAE3] pt-7">
+                                        <div className="mb-5 flex items-center gap-3">
+                                            <span className="flex h-7 w-7 items-center justify-center bg-[#F1E7D9] text-xs font-bold text-[#94683D]">
+                                                02
+                                            </span>
+
+                                            <h3 className="text-sm font-semibold text-[#193629]">
+                                                Confirm your identity
+                                            </h3>
+
+                                            <div className="h-px flex-1 bg-[#EAEAE3]" />
+                                        </div>
+
+                                        <div className="flex items-start gap-3 bg-[#F5F3EC] p-4">
+                                            <ShieldCheck
+                                                size={19}
+                                                className="mt-0.5 shrink-0 text-[#568568]"
+                                            />
+
+                                            <p className="text-xs leading-6 text-[#78847C]">
+                                                Enter the correct code to
+                                                verify your email address and
+                                                unlock your verified account
+                                                features.
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                    <button
+                                        type="submit"
+                                        disabled={
+                                            !isOtpComplete ||
+                                            isLoading ||
+                                            isResending
+                                        }
+                                        className="flex w-full items-center justify-center gap-2 bg-[#244638] px-5 py-4 text-sm font-semibold text-white transition hover:bg-[#193629] focus:outline-none focus:ring-4 focus:ring-[#E8F0E9] disabled:cursor-not-allowed disabled:opacity-60"
+                                    >
+                                        Verify email
+                                        <ArrowRight size={17} />
+                                    </button>
+                                </form>
+
+                                <div className="mt-8 border-t border-[#EAEAE3] pt-6 text-center">
+                                    <p className="text-sm text-[#78847C]">
+                                        Didn&apos;t receive the code?{" "}
+                                        <button
+                                            type="button"
+                                            onClick={handleInitialSend}
+                                            disabled={isResending || isLoading}
+                                            className="font-semibold text-[#244638] transition hover:text-[#568568] disabled:cursor-not-allowed disabled:opacity-60"
+                                        >
+                                            {isResending ? (
+                                                <span className="inline-flex items-center gap-1.5">
+                                                    <RefreshCw
+                                                        size={13}
+                                                        className="animate-spin"
+                                                    />
+                                                    Sending...
+                                                </span>
+                                            ) : (
+                                                "Resend OTP"
+                                            )}
+                                        </button>
+                                    </p>
+
+                                    <Link
+                                        href="/profile"
+                                        className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-[#78847C] transition hover:text-[#244638]"
+                                    >
+                                        <ArrowLeft size={14} />
+                                        Back to profile
+                                    </Link>
+                                </div>
+                            </div>
                         </div>
-
-                        <div className="mt-8 border-t border-[#E3E3D9] pt-6">
-                            <Link
-                                href="/profile"
-                                className="inline-flex items-center gap-2 text-sm font-semibold text-[#355D49] transition hover:text-[#193629]"
-                            >
-                                <svg
-                                    viewBox="0 0 24 24"
-                                    fill="none"
-                                    className="h-4 w-4"
-                                    aria-hidden="true"
-                                >
-                                    <path
-                                        d="m15 18-6-6 6-6"
-                                        stroke="currentColor"
-                                        strokeWidth="1.8"
-                                        strokeLinecap="round"
-                                        strokeLinejoin="round"
-                                    />
-                                </svg>
-                                Back to profile
-                            </Link>
-                        </div>
-                    </div>
-                </section>
+                    </section>
+                </div>
             </div>
         </main>
     );
