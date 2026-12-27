@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 
 import type { AuthUser } from "@/types/auth";
@@ -17,14 +18,15 @@ import NavLogo from "@/images/NavLogo.png";
 
 const links = [
     { label: "Home", href: "/" },
-    { label: "Explore Land", href: "/properties" },
-    { label: "Sell Land", href: "/sell" },
+    { label: "Explore Lands", href: "/properties" },
     { label: "Services", href: "/services" },
     { label: "About", href: "/about" },
     { label: "Contact", href: "/contact" },
 ];
 
 export default function Navbar() {
+    const pathname = usePathname();
+
     const [menuOpen, setMenuOpen] = useState(false);
     const [user, setUser] = useState<AuthUser | null>(null);
     const [isCheckingAuth, setIsCheckingAuth] = useState(true);
@@ -119,6 +121,14 @@ export default function Navbar() {
         setMenuOpen(false);
     }
 
+    function isActiveLink(href: string) {
+        if (href === "/") {
+            return pathname === "/";
+        }
+
+        return pathname === href || pathname.startsWith(`${href}/`);
+    }
+
     return (
         <header className="sticky top-0 z-50 border-b border-[#E3E3D9] bg-[#F5F3EC]/95 backdrop-blur-xl">
             <div className="mx-auto flex min-h-[86px] max-w-[1600px] items-center justify-between gap-5 px-5 sm:px-8 lg:px-12">
@@ -136,18 +146,23 @@ export default function Navbar() {
                 </Link>
 
                 <nav className="hidden items-center gap-6 xl:flex">
-                    {links.filter((link) => link.label !== "Home").map((link) => (
-                        <Link
-                            key={link.href}
-                            href={link.href}
-                            className={`relative py-2 text-[15px] font-medium transition-colors hover:text-[#568568] ${link.label === "Explore Land"
-                                ? "font-semibold text-[#193629] after:absolute after:right-0 after:bottom-0 after:left-0 after:h-[3px] after:rounded-full after:bg-[#244638]"
-                                : "text-[#34443B]"
-                                }`}
-                        >
-                            {link.label}
-                        </Link>
-                    ))}
+                    {links.map((link) => {
+                        const active = isActiveLink(link.href);
+
+                        return (
+                            <Link
+                                key={link.href}
+                                href={link.href}
+                                aria-current={active ? "page" : undefined}
+                                className={`relative py-2 text-[15px] transition-colors hover:text-[#568568] ${active
+                                        ? "font-semibold text-[#193629] after:absolute after:right-0 after:bottom-0 after:left-0 after:h-[3px] after:rounded-full after:bg-[#244638]"
+                                        : "font-medium text-[#34443B]"
+                                    }`}
+                            >
+                                {link.label}
+                            </Link>
+                        );
+                    })}
                 </nav>
 
                 <div className="hidden items-center gap-3 md:flex">
@@ -216,16 +231,24 @@ export default function Navbar() {
             {menuOpen && (
                 <div className="border-t border-[#E3E3D9] bg-[#F5F3EC] px-5 py-5 shadow-lg md:hidden">
                     <nav className="mx-auto flex max-w-7xl flex-col gap-1">
-                        {links.map((link) => (
-                            <Link
-                                key={link.href}
-                                href={link.href}
-                                onClick={closeMenu}
-                                className="rounded-xl px-4 py-3 text-sm font-medium text-[#34443B] transition hover:bg-[#E8F0E9] hover:text-[#244638]"
-                            >
-                                {link.label}
-                            </Link>
-                        ))}
+                        {links.map((link) => {
+                            const active = isActiveLink(link.href);
+
+                            return (
+                                <Link
+                                    key={link.href}
+                                    href={link.href}
+                                    onClick={closeMenu}
+                                    aria-current={active ? "page" : undefined}
+                                    className={`rounded-xl px-4 py-3 text-sm transition ${active
+                                            ? "bg-[#E8F0E9] font-semibold text-[#244638]"
+                                            : "font-medium text-[#34443B] hover:bg-[#E8F0E9] hover:text-[#244638]"
+                                        }`}
+                                >
+                                    {link.label}
+                                </Link>
+                            );
+                        })}
 
                         {isCheckingAuth ? (
                             <NavbarDataFetchSkeleton mobile />
