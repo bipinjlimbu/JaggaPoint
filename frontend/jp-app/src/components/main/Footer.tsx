@@ -17,7 +17,7 @@ import FooterLogo from "@/images/FooterLogo.png";
 const footerLinks = {
     Marketplace: [
         { label: "Explore land", href: "/properties" },
-        { label: "Sell your land", href: "/sell" },
+        { label: "Services", href: "/services" },
         { label: "How it works", href: "/about" },
     ],
     Discover: [
