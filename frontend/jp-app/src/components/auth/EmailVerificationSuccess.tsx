@@ -1,96 +1,123 @@
+"use client";
+
 import Link from "next/link";
+import Image from "next/image";
+import { ArrowRight, ArrowLeft, ShieldCheck } from "lucide-react";
+import NavLogo from "@/images/NavLogo.png";
 
 export default function EmailVerificationSuccess() {
     return (
-        <main className="relative flex min-h-[75vh] items-center justify-center overflow-hidden bg-[#F5F3EC] px-5 py-16 sm:px-8">
-            <div className="pointer-events-none absolute -right-28 -top-28 h-80 w-80 rounded-full border border-[#B88755]/15" />
-            <div className="pointer-events-none absolute -bottom-32 -left-28 h-80 w-80 rounded-full border border-[#244638]/10" />
-
-            <section className="relative w-full max-w-lg rounded-[2rem] border border-[#E3E3D9] bg-white px-7 py-12 text-center shadow-[0_24px_80px_rgba(25,54,41,0.08)] sm:px-12 sm:py-14">
-                <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-3xl bg-[#E8F0E9] text-[#244638]">
-                    <svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        className="h-10 w-10"
-                        aria-hidden="true"
-                    >
-                        <path
-                            d="M5 12.5 10 17l9-10"
-                            stroke="currentColor"
-                            strokeWidth="2"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
+        <main className="min-h-screen bg-[#F5F3EC] px-4 py-10 sm:px-6 sm:py-14 lg:px-8 lg:py-16">
+            <div className="mx-auto max-w-7xl">
+                <header className="mb-12 flex items-center justify-between border-b border-[#DCDDD1] pb-6 sm:mb-16">
+                    <Link href="/" aria-label="JaggaPoint home">
+                        <Image
+                            src={NavLogo}
+                            alt="JaggaPoint"
+                            priority
+                            className="h-auto w-[130px] object-contain sm:w-[150px]"
                         />
-                    </svg>
-                </div>
+                    </Link>
 
-                <p className="mt-8 text-xs font-bold uppercase tracking-[0.2em] text-[#B88755]">
-                    Verification complete
-                </p>
+                    <p className="hidden text-sm text-[#78847C] sm:block">
+                        Land opportunities across Nepal
+                    </p>
 
-                <h1 className="mt-3 text-3xl font-bold tracking-tight text-[#193629] sm:text-4xl">
-                    Email verified!
-                </h1>
-
-                <p className="mx-auto mt-4 max-w-sm text-sm leading-7 text-[#78847C]">
-                    Your email address has been successfully verified.
-                    Your JaggaPoint account is now ready to use.
-                </p>
-
-                <div className="mt-8 flex items-center justify-center gap-2 rounded-2xl border border-[#E3E3D9] bg-[#F5F3EC] px-4 py-4">
-                    <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#E8F0E9] text-[#355D49]">
-                        <svg
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            className="h-4 w-4"
-                            aria-hidden="true"
-                        >
-                            <path
-                                d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6l-7-3Z"
-                                stroke="currentColor"
-                                strokeWidth="1.7"
-                                strokeLinejoin="round"
-                            />
-                            <path
-                                d="m9 12 2 2 4-4"
-                                stroke="currentColor"
-                                strokeWidth="1.7"
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                            />
-                        </svg>
-                    </span>
-
-                    <span className="text-sm font-semibold text-[#355D49]">
-                        Your account is verified
-                    </span>
-                </div>
-
-                <p className="mt-7 text-xs text-[#78847C]">
-                    Redirecting you to your profile shortly...
-                </p>
-
-                <Link
-                    href="/profile"
-                    className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#244638] px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-[#193629] focus:outline-none focus:ring-2 focus:ring-[#568568] focus:ring-offset-2"
-                >
-                    Continue to profile
-                    <svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        className="h-4 w-4"
-                        aria-hidden="true"
+                    <Link
+                        href="/profile"
+                        className="inline-flex items-center gap-2 text-sm font-semibold text-[#244638] transition hover:text-[#568568]"
                     >
-                        <path
-                            d="M5 12h14m-6-6 6 6-6 6"
-                            stroke="currentColor"
-                            strokeWidth="1.8"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                        />
-                    </svg>
-                </Link>
-            </section>
+                        <ArrowLeft size={16} />
+                        Profile
+                    </Link>
+                </header>
+
+                <div className="grid items-center gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
+                    <section>
+                        <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#94683D]">
+                            Account security
+                        </p>
+
+                        <h1 className="mt-8 max-w-lg text-4xl font-semibold leading-tight tracking-tight text-[#193629] sm:text-5xl">
+                            Your account has a stronger foundation.
+                        </h1>
+
+                        <p className="mt-8 max-w-md text-base leading-8 text-[#78847C]">
+                            Your email address has been confirmed. You can
+                            now continue using your verified JaggaPoint
+                            account.
+                        </p>
+
+                        <div className="mt-12 flex max-w-md items-start gap-4 border-t border-[#DCDDD1] pt-7">
+                            <div className="flex h-10 w-10 shrink-0 items-center justify-center bg-[#E8F0E9] text-[#244638]">
+                                <ShieldCheck size={19} />
+                            </div>
+
+                            <div>
+                                <h3 className="text-sm font-semibold text-[#193629]">
+                                    Email successfully verified
+                                </h3>
+
+                                <p className="mt-2 text-sm leading-6 text-[#78847C]">
+                                    Your email verification is complete.
+                                </p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section className="border border-[#E3E3D9] bg-white shadow-[0_12px_45px_rgba(25,54,41,0.045)]">
+                        <div className="border-b border-[#EAEAE3] px-6 py-7 sm:px-9 sm:py-8">
+                            <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#94683D]">
+                                Verification complete
+                            </p>
+
+                            <h2 className="mt-4 text-3xl font-semibold tracking-tight text-[#193629]">
+                                Email verified
+                            </h2>
+
+                            <p className="mt-3 max-w-md text-sm leading-6 text-[#78847C]">
+                                Your email address has been successfully
+                                verified and your account is ready.
+                            </p>
+                        </div>
+
+                        <div className="px-6 py-8 sm:px-9 sm:py-10">
+                            <div className="flex items-start gap-4 border-l-2 border-[#568568] bg-[#E8F0E9]/50 p-5">
+                                <div className="flex h-10 w-10 shrink-0 items-center justify-center bg-[#E8F0E9] text-[#244638]">
+                                    <ShieldCheck size={21} />
+                                </div>
+
+                                <div>
+                                    <h3 className="text-sm font-semibold text-[#193629]">
+                                        Verification successful
+                                    </h3>
+
+                                    <p className="mt-2 text-sm leading-6 text-[#78847C]">
+                                        Your account email is now verified.
+                                        You can access the features available
+                                        to verified accounts.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div className="mt-8 border-t border-[#EAEAE3] pt-7">
+                                <p className="text-sm leading-6 text-[#78847C]">
+                                    You will be redirected to your profile
+                                    shortly.
+                                </p>
+
+                                <Link
+                                    href="/profile"
+                                    className="mt-6 flex w-full items-center justify-center gap-2 bg-[#244638] px-5 py-4 text-sm font-semibold text-white transition hover:bg-[#193629]"
+                                >
+                                    Continue to profile
+                                    <ArrowRight size={17} />
+                                </Link>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
         </main>
     );
 }
