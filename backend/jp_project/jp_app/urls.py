@@ -1,5 +1,6 @@
 from django.urls import path
 from .views.auth_view import register_view, login_view, refresh_token_view, logout_view, csrf_token_view, verify_otp_view, resend_reset_otp_view
+from .views.contact_view import contact_view, verify_contact_email_view
 from .views.profile_view import profile_view, verify_email_view, resend_otp_view
 
 urlpatterns = [
@@ -10,6 +11,8 @@ urlpatterns = [
     path('token/refresh/', refresh_token_view, name='token_refresh'),
     path('logout/', logout_view, name='logout'),
     path('csrf/', csrf_token_view, name='csrf_token'),
+    path('contact/', contact_view, name='contact'),
+    path('contact/verify-email/', verify_contact_email_view, name='verify_contact_email'),
     path('profile/', profile_view, name='profile'),
     path('profile/verify-email/', verify_email_view, name='verify_email'),
     path('profile/resend-otp/', resend_otp_view, name='resend_otp')
