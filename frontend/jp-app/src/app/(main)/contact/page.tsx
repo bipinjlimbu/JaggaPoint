@@ -1,3 +1,4 @@
+
 "use client";
 
 import {
@@ -14,13 +15,12 @@ import {
     ArrowRight,
     Clock3,
     Mail,
-    MapPin,
+    MapPinned,
     MessageCircle,
     Send,
     ShieldCheck,
     LayoutDashboard,
-    Map,
-    Building2,
+    Compass,
 } from "lucide-react";
 
 import { getAuthStatus } from "@/lib/authStatus";
@@ -40,12 +40,7 @@ import ContactSkeleton from "@/components/skeleton/main/ContactSkeleton";
 
 const contactDetails = [
     {
-        icon: Mail,
-        label: "Contact",
-        value: "Use the contact form",
-    },
-    {
-        icon: MapPin,
+        icon: MapPinned,
         label: "Location",
         value: "Nepal",
     },
@@ -53,6 +48,11 @@ const contactDetails = [
         icon: Clock3,
         label: "Response time",
         value: "Usually within 1–2 business days",
+    },
+    {
+        icon: Compass,
+        label: "Our focus",
+        value: "Land discovery and connections",
     },
 ];
 
@@ -70,14 +70,16 @@ const faqs = [
     {
         question: "I found an issue with a land listing. What should I do?",
         answer:
-            "Send us a message describing the listing and the issue you encountered. Include relevant details so our team can investigate.",
+            "Send us a message describing the listing and the issue you encountered. Including relevant details will help our team investigate.",
     },
 ];
+
+const inputClassName =
+    "w-full border border-[#E3E3D9] bg-[#F5F3EC] px-4 py-3.5 text-sm text-[#193629] outline-none transition placeholder:text-[#9AA49B] focus:border-[#568568] focus:ring-2 focus:ring-[#568568]/10";
 
 export default function ContactPage() {
     const { showToast } = useToast();
 
-    const [isAuthenticated, setIsAuthenticated] = useState(false);
     const [isAdmin, setIsAdmin] = useState(false);
     const [isProfileLoading, setIsProfileLoading] = useState(true);
     const [isSubmitting, setIsSubmitting] = useState(false);
@@ -101,7 +103,6 @@ export default function ContactPage() {
 
     const loadProfile = useCallback(async () => {
         if (!getAuthStatus()) {
-            setIsAuthenticated(false);
             setIsAdmin(false);
             setIsEmailVerified(false);
             setIsOTPSent(false);
@@ -117,14 +118,13 @@ export default function ContactPage() {
             return;
         }
 
-        setIsAuthenticated(true);
         setIsProfileLoading(true);
 
         try {
             const response = await getProfile();
             const user = response.user;
 
-            setIsAdmin(user.role === "ADMIN");
+            setIsAdmin(user.is_superuser === true);
 
             const fullName = [user.first_name, user.last_name]
                 .filter(Boolean)
@@ -461,101 +461,141 @@ export default function ContactPage() {
         }
     };
 
-    const inputClassName =
-        "w-full rounded-lg border border-[#E3E3D9] bg-[#F5F3EC] px-4 py-3.5 text-sm text-[#244638] outline-none transition placeholder:text-[#9AA49B] focus:border-[#568568] focus:ring-2 focus:ring-[#568568]/10";
-
     return (
-        <main className="overflow-hidden bg-[#F5F3EC] text-[#244638]">
-            {/* Hero */}
+        <main className="min-h-screen overflow-hidden bg-[#F5F3EC] text-[#193629]">
+            {/* Hero Section */}
             <section className="relative border-b border-[#E3E3D9]">
-                <div className="mx-auto grid max-w-7xl grid-cols-1 lg:grid-cols-[1fr_0.9fr]">
-                    <div className="flex flex-col justify-center px-6 py-20 sm:px-10 lg:px-16 lg:py-28">
-                        <p className="mb-7 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-[#568568]">
-                            <span className="h-px w-8 bg-[#B88755]" />
-                            Contact JaggaPoint
-                        </p>
+                <div className="pointer-events-none absolute -right-40 -top-32 h-[540px] w-[540px] rounded-full border border-[#DCDDD1]" />
+                <div className="pointer-events-none absolute -right-20 -top-12 h-[360px] w-[360px] rounded-full border border-[#DCDDD1]" />
 
-                        <h1 className="max-w-xl text-5xl font-semibold leading-[1.08] tracking-tight sm:text-6xl lg:text-7xl">
-                            Let's make your
-                            <span className="block font-serif font-normal italic text-[#B88755]">
-                                next move clear.
+                <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-5 py-20 sm:px-8 sm:py-28 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20 lg:px-12 lg:py-32">
+                    <div>
+                        <div className="flex items-center gap-3">
+                            <span className="h-px w-10 bg-[#B88755]" />
+                            <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#94683D]">
+                                Contact JaggaPoint
+                            </p>
+                        </div>
+
+                        <h1 className="mt-8 max-w-2xl text-5xl leading-[1.12] font-semibold tracking-tight text-[#193629] sm:text-6xl lg:text-7xl">
+                            Let's start a
+                            <span className="block text-[#568568]">
+                                conversation.
                             </span>
                         </h1>
 
-                        <p className="mt-8 max-w-md text-base leading-8 text-[#78847C]">
-                            Have a question about finding land, listing a property,
-                            or using JaggaPoint? We are here to help.
+                        <p className="mt-8 max-w-xl text-base leading-8 text-[#78847C] sm:text-lg">
+                            Have a question, need assistance, or want to know
+                            more about JaggaPoint? We would love to hear from you.
                         </p>
 
-                        <div className="mt-12 flex items-center gap-4">
-                            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#E8F0E9] text-[#355D49]">
-                                <MessageCircle size={21} />
-                            </div>
-                            <div>
-                                <p className="text-sm font-semibold text-[#244638]">
-                                    Let's talk about land.
-                                </p>
-                                <p className="mt-1 text-sm text-[#78847C]">
-                                    Your questions deserve clear answers.
-                                </p>
-                            </div>
+                        <div className="mt-10 flex flex-wrap items-center gap-4">
+                            <Link
+                                href="/properties"
+                                className="group inline-flex items-center gap-3 bg-[#244638] px-7 py-4 text-sm font-semibold text-white transition hover:bg-[#193629]"
+                            >
+                                Explore Lands
+                                <ArrowRight
+                                    size={17}
+                                    className="transition-transform group-hover:translate-x-1"
+                                />
+                            </Link>
+
+                            <a
+                                href="#contact-form"
+                                className="inline-flex items-center gap-2 border border-[#244638]/25 px-7 py-4 text-sm font-semibold text-[#244638] transition hover:border-[#244638] hover:bg-white"
+                            >
+                                Send an Enquiry
+                            </a>
                         </div>
                     </div>
 
-                    <div className="relative flex min-h-[420px] flex-col justify-between overflow-hidden bg-[#193629] px-8 py-10 sm:px-12 lg:min-h-[620px] lg:px-16 lg:py-16">
-                        <div className="absolute -right-24 -top-24 h-96 w-96 rounded-full border border-white/10" />
-                        <div className="absolute -right-10 -top-10 h-64 w-64 rounded-full border border-white/10" />
-                        <div className="absolute -bottom-32 -left-24 h-96 w-96 rounded-full bg-[#568568]/20 blur-3xl" />
+                    <div className="relative">
+                        <div className="relative border border-[#DCDDD1] bg-white p-5 shadow-[0_20px_60px_rgba(25,54,41,0.06)] sm:p-8">
+                            <div className="flex items-center justify-between border-b border-[#EAEAE3] pb-5">
+                                <div>
+                                    <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#94683D]">
+                                        We're listening
+                                    </p>
+                                    <h2 className="mt-2 text-xl font-semibold text-[#193629]">
+                                        Let's connect
+                                    </h2>
+                                </div>
 
-                        <div className="relative flex items-center gap-3">
-                            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/10 text-[#CBA477]">
-                                <Map size={22} />
+                                <div className="flex h-12 w-12 items-center justify-center bg-[#E8F0E9] text-[#244638]">
+                                    <MessageCircle size={23} />
+                                </div>
                             </div>
-                            <div>
-                                <p className="text-sm font-semibold text-white">
-                                    JaggaPoint
-                                </p>
-                                <p className="text-xs text-white/50">
-                                    Land discovery, made clearer.
-                                </p>
+
+                            <div className="relative mt-7 flex min-h-[250px] items-center justify-center overflow-hidden bg-[#E8F0E9] p-6 sm:min-h-[290px]">
+                                <div className="absolute inset-0 opacity-40">
+                                    <div className="absolute left-[15%] top-0 h-full w-px rotate-[25deg] bg-[#568568]" />
+                                    <div className="absolute left-[45%] top-0 h-full w-px rotate-[25deg] bg-[#568568]" />
+                                    <div className="absolute left-[75%] top-0 h-full w-px rotate-[25deg] bg-[#568568]" />
+                                    <div className="absolute left-0 top-[30%] h-px w-full rotate-[-12deg] bg-[#568568]" />
+                                    <div className="absolute left-0 top-[65%] h-px w-full rotate-[-12deg] bg-[#568568]" />
+                                </div>
+
+                                <div className="relative z-10 flex h-36 w-36 items-center justify-center rounded-full border border-[#568568]/40 bg-white/80 shadow-sm">
+                                    <div className="flex h-24 w-24 items-center justify-center rounded-full bg-[#244638] text-white">
+                                        <Mail size={38} strokeWidth={1.5} />
+                                    </div>
+                                </div>
+
+                                <div className="absolute bottom-5 left-5 bg-white px-4 py-3 shadow-sm">
+                                    <p className="text-[10px] font-semibold uppercase tracking-wider text-[#78847C]">
+                                        We're here for
+                                    </p>
+                                    <p className="mt-1 text-sm font-semibold text-[#244638]">
+                                        Your questions
+                                    </p>
+                                </div>
+
+                                <div className="absolute right-5 top-5 h-3 w-3 rounded-full bg-[#B88755]" />
+                            </div>
+
+                            <div className="mt-6 grid grid-cols-2 gap-4">
+                                <div className="border-l-2 border-[#B88755] pl-4">
+                                    <p className="text-sm font-semibold text-[#244638]">
+                                        Buyers
+                                    </p>
+                                    <p className="mt-1 text-xs leading-5 text-[#78847C]">
+                                        Get help discovering land opportunities.
+                                    </p>
+                                </div>
+
+                                <div className="border-l-2 border-[#568568] pl-4">
+                                    <p className="text-sm font-semibold text-[#244638]">
+                                        Sellers
+                                    </p>
+                                    <p className="mt-1 text-xs leading-5 text-[#78847C]">
+                                        Get assistance with your land listings.
+                                    </p>
+                                </div>
                             </div>
                         </div>
 
-                        <div className="relative z-10 max-w-lg text-white">
-                            <span className="mb-5 block text-xs font-bold uppercase tracking-[0.2em] text-[#CBA477]">
-                                Find your place
-                            </span>
-
-                            <p className="font-serif text-3xl leading-snug sm:text-4xl">
-                                "Every meaningful opportunity begins with the right
-                                information and a conversation."
-                            </p>
-
-                            <div className="mt-7 h-px w-16 bg-[#CBA477]" />
-
-                            <p className="mt-5 text-sm tracking-wide text-white/60">
-                                The JaggaPoint Team
-                            </p>
-                        </div>
+                        <div className="absolute -bottom-5 -right-4 -z-0 h-28 w-28 border-b border-r border-[#B88755]/50" />
                     </div>
                 </div>
             </section>
 
-            {/* Contact details and form */}
-            <section className="mx-auto max-w-7xl px-6 py-20 sm:px-10 lg:px-16 lg:py-28">
-                <div className="grid grid-cols-1 gap-16 lg:grid-cols-[0.75fr_1.25fr] lg:gap-20">
+            {/* Contact Details and Form */}
+            <section className="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-28 lg:px-12">
+                <div className="grid gap-10 lg:grid-cols-[0.7fr_1.3fr] lg:gap-20">
                     <aside>
-                        <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#B88755]">
+                        <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#94683D]">
                             Get in touch
                         </p>
 
-                        <h2 className="mt-5 max-w-sm text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
-                            We're ready to listen.
+                        <h2 className="mt-5 max-w-sm text-3xl leading-tight font-semibold tracking-tight text-[#193629] sm:text-4xl">
+                            We'd like to hear from you.
                         </h2>
 
                         <p className="mt-5 max-w-sm text-sm leading-7 text-[#78847C]">
-                            Whether you are exploring land, preparing a listing, or
-                            need assistance with your account, feel free to reach out.
+                            Whether you are looking for land, managing a
+                            listing, or simply need assistance, you can reach
+                            out to us.
                         </p>
 
                         <div className="mt-12 space-y-8">
@@ -564,7 +604,7 @@ export default function ContactPage() {
 
                                 return (
                                     <div key={detail.label} className="flex gap-4">
-                                        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#E8F0E9] text-[#355D49]">
+                                        <div className="flex h-11 w-11 shrink-0 items-center justify-center bg-[#E8F0E9] text-[#244638]">
                                             <Icon size={19} />
                                         </div>
 
@@ -588,9 +628,9 @@ export default function ContactPage() {
 
                             <Link
                                 href="/properties"
-                                className="mt-2 inline-flex items-center gap-2 text-sm font-semibold text-[#568568] transition hover:gap-3 hover:text-[#193629]"
+                                className="mt-2 inline-flex items-center gap-2 text-sm font-semibold text-[#568568] transition hover:gap-3 hover:text-[#244638]"
                             >
-                                Explore available land
+                                Explore available lands
                                 <ArrowRight size={16} />
                             </Link>
                         </div>
@@ -599,13 +639,13 @@ export default function ContactPage() {
                     {isProfileLoading ? (
                         <ContactSkeleton />
                     ) : isAdmin ? (
-                        <div className="relative flex min-h-[480px] flex-col justify-between overflow-hidden rounded-2xl bg-[#193629] p-8 text-white sm:p-12">
+                        <div className="relative flex min-h-[480px] flex-col justify-between overflow-hidden bg-[#193629] p-8 text-white sm:p-12">
                             <div className="absolute -right-20 -top-20 h-72 w-72 rounded-full border border-white/10" />
                             <div className="absolute -right-8 -top-8 h-48 w-48 rounded-full border border-white/10" />
                             <div className="absolute -bottom-24 -left-16 h-64 w-64 rounded-full bg-[#568568]/20 blur-3xl" />
 
                             <div className="relative">
-                                <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-white/10 text-[#CBA477]">
+                                <div className="flex h-14 w-14 items-center justify-center bg-white/10 text-[#CBA477]">
                                     <ShieldCheck size={26} />
                                 </div>
 
@@ -614,13 +654,13 @@ export default function ContactPage() {
                                 </p>
 
                                 <h2 className="mt-4 max-w-md font-serif text-4xl leading-tight sm:text-5xl">
-                                    Building a better land marketplace.
+                                    Your work makes JaggaPoint possible.
                                 </h2>
 
-                                <p className="mt-6 max-w-md text-sm leading-7 text-white/65">
-                                    Manage the platform, review land listings, and
-                                    oversee marketplace activities through your
-                                    administrator workspace.
+                                <p className="mt-6 max-w-md text-sm leading-7 text-white/70">
+                                    Manage the platform, review land listings,
+                                    and oversee marketplace activities through
+                                    your administrator workspace.
                                 </p>
                             </div>
 
@@ -629,14 +669,14 @@ export default function ContactPage() {
                                     Your workspace
                                 </p>
 
-                                <p className="mt-3 max-w-md text-sm leading-7 text-white/65">
-                                    Continue managing users, property listings, and
-                                    platform activities from your dashboard.
+                                <p className="mt-3 max-w-md text-sm leading-7 text-white/70">
+                                    Continue managing users, property listings,
+                                    and platform activities from your dashboard.
                                 </p>
 
                                 <Link
                                     href="/dashboard/admin/"
-                                    className="mt-8 inline-flex w-full items-center justify-center gap-3 rounded-lg bg-[#CBA477] px-6 py-4 text-sm font-semibold text-[#193629] transition hover:bg-[#E0C39C]"
+                                    className="mt-8 inline-flex w-full items-center justify-center gap-3 bg-[#CBA477] px-6 py-4 text-sm font-semibold text-[#193629] transition hover:bg-[#F1E7D9]"
                                 >
                                     <LayoutDashboard size={17} />
                                     Go to Admin Dashboard
@@ -645,19 +685,22 @@ export default function ContactPage() {
                             </div>
                         </div>
                     ) : (
-                        <div className="rounded-2xl border border-[#E3E3D9] bg-white p-6 shadow-[0_12px_50px_rgba(36,70,56,0.05)] sm:p-10 lg:p-12">
+                        <div
+                            id="contact-form"
+                            className="border border-[#DCDDD1] bg-white p-6 shadow-[0_20px_60px_rgba(25,54,41,0.04)] sm:p-10 lg:p-12"
+                        >
                             <div className="mb-9">
-                                <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#B88755]">
+                                <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#94683D]">
                                     Send an enquiry
                                 </p>
 
-                                <h2 className="mt-3 text-2xl font-semibold tracking-tight text-[#244638] sm:text-3xl">
+                                <h2 className="mt-3 text-2xl font-semibold tracking-tight text-[#193629] sm:text-3xl">
                                     How can we help?
                                 </h2>
 
                                 <p className="mt-3 text-sm leading-7 text-[#78847C]">
-                                    Share your question with us and our team will get
-                                    back to you.
+                                    Share your question with us and our team
+                                    will get back to you.
                                 </p>
                             </div>
 
@@ -670,7 +713,7 @@ export default function ContactPage() {
                                     <div>
                                         <label
                                             htmlFor="name"
-                                            className="mb-2 block text-sm font-semibold text-[#34443B]"
+                                            className="mb-2 block text-sm font-semibold text-[#244638]"
                                         >
                                             Full name
                                         </label>
@@ -704,7 +747,7 @@ export default function ContactPage() {
                                     <div>
                                         <label
                                             htmlFor="email"
-                                            className="mb-2 block text-sm font-semibold text-[#34443B]"
+                                            className="mb-2 block text-sm font-semibold text-[#244638]"
                                         >
                                             Email address
                                         </label>
@@ -739,7 +782,7 @@ export default function ContactPage() {
                                 {!isEmailVerified && (
                                     <div className="border-t border-[#E3E3D9] pt-6">
                                         <div className="mb-5 flex items-start gap-3">
-                                            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E8F0E9] text-[#355D49]">
+                                            <div className="flex h-10 w-10 shrink-0 items-center justify-center bg-[#E8F0E9] text-[#244638]">
                                                 <Mail size={19} />
                                             </div>
 
@@ -748,8 +791,9 @@ export default function ContactPage() {
                                                     Verify your email address
                                                 </p>
                                                 <p className="mt-1 text-xs leading-6 text-[#78847C]">
-                                                    Verify your email to unlock the
-                                                    message field and submit your enquiry.
+                                                    Verify your email to unlock
+                                                    the message field and submit
+                                                    your enquiry.
                                                 </p>
                                             </div>
                                         </div>
@@ -759,7 +803,7 @@ export default function ContactPage() {
                                                 type="button"
                                                 onClick={handleSendOTP}
                                                 disabled={isSendingOTP || !formData.email}
-                                                className="inline-flex w-full items-center justify-center gap-3 rounded-lg bg-[#244638] px-7 py-4 text-sm font-semibold text-white transition hover:bg-[#193629] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+                                                className="inline-flex w-full items-center justify-center gap-3 bg-[#244638] px-7 py-4 text-sm font-semibold text-white transition hover:bg-[#193629] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
                                             >
                                                 {isSendingOTP
                                                     ? "Sending OTP..."
@@ -769,7 +813,7 @@ export default function ContactPage() {
                                         ) : (
                                             <div className="space-y-5">
                                                 <div>
-                                                    <label className="mb-3 block text-sm font-semibold text-[#34443B]">
+                                                    <label className="mb-3 block text-sm font-semibold text-[#244638]">
                                                         Enter 6-digit verification code
                                                     </label>
 
@@ -806,7 +850,7 @@ export default function ContactPage() {
                                                                     }
                                                                     onPaste={handleOTPPaste}
                                                                     aria-label={`OTP digit ${index + 1}`}
-                                                                    className="h-12 min-w-0 flex-1 rounded-lg border border-[#E3E3D9] bg-[#F5F3EC] text-center text-lg font-semibold text-[#244638] outline-none transition focus:border-[#568568] focus:ring-2 focus:ring-[#568568]/10 sm:h-14"
+                                                                    className="h-12 min-w-0 flex-1 border border-[#DCDDD1] bg-[#F5F3EC] text-center text-lg font-semibold text-[#193629] outline-none transition focus:border-[#568568] focus:ring-2 focus:ring-[#568568]/10 sm:h-14"
                                                                 />
                                                             )
                                                         )}
@@ -822,7 +866,7 @@ export default function ContactPage() {
                                                             isResendingOTP ||
                                                             otp.length !== 6
                                                         }
-                                                        className="inline-flex w-full items-center justify-center gap-3 rounded-lg bg-[#244638] px-7 py-4 text-sm font-semibold text-white transition hover:bg-[#193629] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+                                                        className="inline-flex w-full items-center justify-center gap-3 bg-[#244638] px-7 py-4 text-sm font-semibold text-white transition hover:bg-[#193629] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
                                                     >
                                                         {isVerifyingOTP
                                                             ? "Verifying..."
@@ -839,7 +883,7 @@ export default function ContactPage() {
                                                             isSendingOTP ||
                                                             !formData.email
                                                         }
-                                                        className="inline-flex w-full items-center justify-center gap-3 rounded-lg border border-[#568568] px-7 py-4 text-sm font-semibold text-[#355D49] transition hover:bg-[#E8F0E9] disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
+                                                        className="inline-flex w-full items-center justify-center gap-3 border border-[#244638]/30 px-7 py-4 text-sm font-semibold text-[#244638] transition hover:border-[#244638] hover:bg-[#E8F0E9] disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
                                                     >
                                                         {isResendingOTP
                                                             ? "Resending..."
@@ -848,9 +892,9 @@ export default function ContactPage() {
                                                     </button>
                                                 </div>
 
-                                                <p className="text-xs leading-6 text-[#929B93]">
-                                                    The verification code expires after
-                                                    10 minutes.
+                                                <p className="text-xs leading-6 text-[#929D93]">
+                                                    The verification code expires
+                                                    after 10 minutes.
                                                 </p>
                                             </div>
                                         )}
@@ -859,7 +903,7 @@ export default function ContactPage() {
 
                                 {isEmailVerified && (
                                     <>
-                                        <div className="rounded-lg border border-[#DCE8DD] bg-[#F4F8F3] px-4 py-3">
+                                        <div className="border border-[#DCDDD1] bg-[#E8F0E9]/55 px-4 py-3">
                                             <div className="flex items-center gap-2 text-sm font-semibold text-[#355D49]">
                                                 <ShieldCheck size={17} />
                                                 Email address verified
@@ -869,7 +913,7 @@ export default function ContactPage() {
                                         <div>
                                             <label
                                                 htmlFor="message"
-                                                className="mb-2 block text-sm font-semibold text-[#34443B]"
+                                                className="mb-2 block text-sm font-semibold text-[#244638]"
                                             >
                                                 Your message
                                             </label>
@@ -885,7 +929,7 @@ export default function ContactPage() {
                                                         event.target.value
                                                     )
                                                 }
-                                                placeholder="Tell us how we can help..."
+                                                placeholder="Write your message here..."
                                                 aria-invalid={!!errors.message}
                                                 aria-describedby={
                                                     errors.message
@@ -908,7 +952,7 @@ export default function ContactPage() {
                                         <button
                                             type="submit"
                                             disabled={isSubmitting}
-                                            className="inline-flex w-full items-center justify-center gap-3 rounded-lg bg-[#244638] px-7 py-4 text-sm font-semibold text-white transition hover:bg-[#193629] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+                                            className="inline-flex w-full items-center justify-center gap-3 bg-[#244638] px-7 py-4 text-sm font-semibold text-white transition hover:bg-[#193629] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
                                         >
                                             {isSubmitting
                                                 ? "Sending..."
@@ -916,7 +960,7 @@ export default function ContactPage() {
                                             <Send size={16} />
                                         </button>
 
-                                        <p className="text-xs leading-6 text-[#929B93]">
+                                        <p className="text-xs leading-6 text-[#929D93]">
                                             Your message will be sent to the
                                             JaggaPoint support team.
                                         </p>
@@ -928,24 +972,24 @@ export default function ContactPage() {
                 </div>
             </section>
 
-            {/* FAQs */}
-            <section className="border-t border-[#E3E3D9] bg-[#E8F0E9]/50">
-                <div className="mx-auto grid max-w-7xl grid-cols-1 gap-12 px-6 py-20 sm:px-10 lg:grid-cols-[0.65fr_1.35fr] lg:px-16 lg:py-24">
+            {/* Frequently Asked Questions */}
+            <section className="border-y border-[#E3E3D9] bg-[#E8F0E9]/55">
+                <div className="mx-auto grid max-w-7xl gap-12 px-5 py-20 sm:px-8 sm:py-28 lg:grid-cols-[0.7fr_1.3fr] lg:gap-20 lg:px-12">
                     <div>
-                        <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#B88755]">
+                        <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#94683D]">
                             Common questions
                         </p>
 
-                        <h2 className="mt-5 text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
+                        <h2 className="mt-5 text-3xl leading-tight font-semibold tracking-tight text-[#193629] sm:text-4xl">
                             Before you reach out.
                         </h2>
 
                         <p className="mt-5 max-w-sm text-sm leading-7 text-[#78847C]">
-                            You might find the information you need right here.
+                            You might find the answer to your question here.
                         </p>
                     </div>
 
-                    <div className="divide-y divide-[#D5DFD5] border-y border-[#D5DFD5]">
+                    <div className="divide-y divide-[#DCDDD1] border-y border-[#DCDDD1]">
                         {faqs.map((faq, index) => (
                             <details key={faq.question} className="group py-6">
                                 <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-left [&::-webkit-details-marker]:hidden">
@@ -956,7 +1000,7 @@ export default function ContactPage() {
                                         {faq.question}
                                     </span>
 
-                                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#CBA477] text-[#355D49] transition group-open:rotate-45">
+                                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#CBA477] text-[#244638] transition group-open:rotate-45">
                                         <span className="text-xl font-light">+</span>
                                     </span>
                                 </summary>
@@ -970,32 +1014,35 @@ export default function ContactPage() {
                 </div>
             </section>
 
-            {/* CTA */}
-            <section className="bg-[#193629] px-6 py-20 text-center text-white sm:px-10">
-                <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-white/10 text-[#CBA477]">
-                    <Building2 size={23} />
+            {/* Final CTA */}
+            <section className="bg-[#193629]">
+                <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-10 px-5 py-16 sm:px-8 sm:py-20 lg:flex-row lg:items-center lg:px-12">
+                    <div>
+                        <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#CBA477]">
+                            Start exploring
+                        </p>
+
+                        <h2 className="mt-5 max-w-2xl text-3xl leading-tight font-semibold tracking-tight text-white sm:text-5xl">
+                            Your next land opportunity starts here.
+                        </h2>
+
+                        <p className="mt-5 max-w-xl text-sm leading-7 text-white/65 sm:text-base">
+                            Explore land listings and discover opportunities
+                            across Nepal with JaggaPoint.
+                        </p>
+                    </div>
+
+                    <Link
+                        href="/properties"
+                        className="group inline-flex shrink-0 items-center gap-3 bg-[#CBA477] px-7 py-4 text-sm font-semibold text-[#193629] transition hover:bg-[#F1E7D9]"
+                    >
+                        Explore Lands
+                        <ArrowRight
+                            size={17}
+                            className="transition-transform group-hover:translate-x-1"
+                        />
+                    </Link>
                 </div>
-
-                <p className="mt-6 text-xs font-bold uppercase tracking-[0.2em] text-[#CBA477]">
-                    Your next opportunity
-                </p>
-
-                <h2 className="mx-auto mt-5 max-w-2xl font-serif text-3xl leading-tight sm:text-4xl lg:text-5xl">
-                    The right land could be closer than you think.
-                </h2>
-
-                <p className="mx-auto mt-5 max-w-xl text-sm leading-7 text-white/60">
-                    Explore land listings and take the next step with greater
-                    clarity.
-                </p>
-
-                <Link
-                    href="/properties"
-                    className="mt-8 inline-flex items-center gap-3 rounded-lg bg-[#CBA477] px-7 py-3.5 text-sm font-semibold text-[#193629] transition hover:bg-[#E0C39C]"
-                >
-                    Explore land
-                    <ArrowRight size={16} />
-                </Link>
             </section>
         </main>
     );
