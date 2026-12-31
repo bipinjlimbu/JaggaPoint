@@ -158,3 +158,25 @@ def verify_contact_email_view(request):
             )
         
         return Response({'message': 'OTP has been sent to your email.'}, status=status.HTTP_200_OK)
+    
+    if request.method == 'PATCH':
+        email = request.data.get('email', '')
+        otp = request.data.get('otp', '')
+
+        if not email or not otp:
+            return Response({'error': 'Email and OTP are required.'}, status=status.HTTP_400_BAD_REQUEST)
+
+        try:
+            email_verification = EmailVerification.objects.get(email=email, expires_at__gt=timezone.now())
+        except EmailVerification.DoesNotExist:
+            return Response({'error': 'No valid OTP found for this email or it has expired.'}, status=status.HTTP_400_BAD_REQUEST)
+        
+        if not check_password(otp, email_verification.hashed_otp):
+            return Response({'error': 'Invalid OTP.'}, status=status.HTTP_400_BAD_REQUEST)
+        
+        email_verification.delete()
+        
+        request.session['contact_verified_email'] = email
+        request.session.set_expiry(600)
+        
+        return Response({'message': 'Email verified successfully.'}, status=status.HTTP_200_OK)
