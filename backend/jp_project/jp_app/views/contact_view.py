@@ -108,3 +108,53 @@ def contact_view(request):
             )
             
         return Response({'message': 'OTP has been sent to your email.'}, status=status.HTTP_200_OK)
+        
+@api_view(['POST', 'PATCH'])
+@permission_classes([AllowAny])
+def verify_contact_email_view(request):
+    if request.method == 'POST':
+        email = request.data.get('email', '')
+        
+        email_pattern = r'^[\w\.-]+@[\w\.-]+\.\w+$'
+
+        if not email:
+            return Response({'email': 'Email is required.'}, status=status.HTTP_400_BAD_REQUEST)
+        elif not re.match(email_pattern, email):
+            return Response({'email': 'Invalid email format.'}, status=status.HTTP_400_BAD_REQUEST)
+
+        if request.user.is_authenticated:
+            if request.user.is_verified and request.user.email.lower() == email.lower():
+                request.session['contact_verified_email'] = email
+                request.session.set_expiry(600)
+                return Response({'message': 'Email is already verified.'}, status=status.HTTP_200_OK)
+
+        if EmailVerification.objects.filter(email=email, expires_at__gt=timezone.now()).exists():
+            return Response({'email': 'An OTP has already been sent to this email. Please check your inbox.'}, status=status.HTTP_400_BAD_REQUEST)
+
+        otp = f"{secrets.randbelow(1000000):06d}"
+
+        if EmailVerification.objects.filter(email=email).exists():
+            EmailVerification.objects.filter(email=email).delete()
+
+        email_verification = EmailVerification.objects.create(
+            email=email,
+            hashed_otp=make_password(otp),
+            expires_at=timezone.now() + timezone.timedelta(minutes=10)
+        )
+
+        try:
+            send_mail(
+                subject="Your OTP for Contact Form Verification",
+                message=f"Your OTP for verifying your email is: {otp}",
+                from_email=os.getenv('EMAIL_HOST_USER'),
+                recipient_list=[email],
+                fail_silently=False,
+            )
+        except Exception:
+            email_verification.delete()
+            return Response(
+                {'error': 'Unable to send OTP. Please try again later.'},
+                status=status.HTTP_500_INTERNAL_SERVER_ERROR
+            )
+        
+        return Response({'message': 'OTP has been sent to your email.'}, status=status.HTTP_200_OK)
