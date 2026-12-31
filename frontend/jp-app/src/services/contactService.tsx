@@ -21,3 +21,16 @@ export async function sendContactMessage(
         throw error as ContactErrors;
     }
 }
+
+export async function sendContactVerificationOTP(
+    payload: ContactEmailVerificationPayload
+): Promise<ContactEmailVerificationResponse> {
+    try {
+        return (await authFetch("/contact/verify-email/", {
+            method: "POST",
+            body: JSON.stringify(payload),
+        })) as ContactEmailVerificationResponse;
+    } catch (error: unknown) {
+        throw error as ContactEmailVerificationErrors;
+    }
+}
