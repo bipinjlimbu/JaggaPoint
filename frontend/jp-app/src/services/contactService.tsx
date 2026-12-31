@@ -34,3 +34,16 @@ export async function sendContactVerificationOTP(
         throw error as ContactEmailVerificationErrors;
     }
 }
+
+export async function verifyContactEmailOTP(
+    payload: ContactEmailOTPVerificationPayload
+): Promise<ContactEmailVerificationResponse> {
+    try {
+        return (await authFetch("/contact/verify-email/", {
+            method: "PATCH",
+            body: JSON.stringify(payload),
+        })) as ContactEmailVerificationResponse;
+    } catch (error: unknown) {
+        throw error as ContactEmailVerificationErrors;
+    }
+}
