@@ -43,22 +43,22 @@ export const dashboardNavigation: Record<
     USER: [
         {
             label: "Overview",
-            href: "/dashboard",
+            href: "/dashboard/user",
             icon: "layout-dashboard",
         },
         {
             label: "My Listings",
-            href: "/dashboard/my-properties",
+            href: "/dashboard/user/my-properties",
             icon: "map",
         },
         {
             label: "Saved Properties",
-            href: "/dashboard/saved-properties",
+            href: "/dashboard/user/saved-properties",
             icon: "bookmark",
         },
         {
             label: "Profile Settings",
-            href: "/dashboard/profile",
+            href: "/dashboard/user/profile",
             icon: "user-round",
         },
     ],
